@@ -11,9 +11,11 @@ class StageCostCalculator:
         input_params: Dict[str, Any],
         program_inputs: Dict[str, Any],
         debug: bool = False,
+        dump_debug_files: bool = True,
     ):
         self.input_params = input_params
         self.debug = debug
+        self.dump_debug_files = dump_debug_files
 
         general = input_params["general"]
 
@@ -117,6 +119,12 @@ class StageCostCalculator:
             emission_kg_per_km * duration_days * scc * conv_rate
         )
 
+        social_cost_of_carbon_per_kgco2e = scc
+        present_worth_factor = spwf if spwf is not None else 1
+
+        undiscounted_ruc = total_ruc
+        undiscounted_emission_cost = total_emission_cost
+
         # Apply Present Worth Factor (SPWF) if given
         if spwf is not None:
             total_ruc *= spwf
@@ -125,9 +133,26 @@ class StageCostCalculator:
         # Construct debug info
         debug_info = (
             {
-                "daily_ruc": round(daily_ruc, 2),
-                "duration_days": duration_days,
-                "spwf_applied": spwf,
+                "formulae": {
+                    "road_user_cost": "daily_ruc x duration_days x sum_of_present_worth_factor",
+                    "vehicular_emission_cost": "daily_emission_kgco2e x duration_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor",
+                },
+                "inputs": {
+                    "daily_ruc": round(daily_ruc, 2),
+                    "daily_emission_kgco2e": emission_kg_per_km,
+                    "duration_days": duration_days,
+                    "social_cost_of_carbon_per_kgco2e": social_cost_of_carbon_per_kgco2e,
+                    "currency_conversion": conv_rate,
+                    "sum_of_present_worth_factor": present_worth_factor,
+                },
+                "computed_values": {
+                    "undiscounted_road_user_cost": round(undiscounted_ruc, 2),
+                    "undiscounted_vehicular_emission_cost": round(
+                        undiscounted_emission_cost, 2
+                    ),
+                    "road_user_cost": round(total_ruc, 2),
+                    "vehicular_emission_cost": round(total_emission_cost, 2),
+                },
             }
             if getattr(self, "debug", False)
             else {}
@@ -459,8 +484,8 @@ class StageCostCalculator:
                     "major_repair_carbon_cost": "cost_of_initial_carbon_emissions_in x percentage_of_initial_carbon_emission_cost / 100",
                     "present_value_of_major_repair_costs": "major_repair_cost x present_worth_factor",
                     "present_value_of_major_repair_carbon_costs": "major_repair_carbon_cost x present_worth_factor",
-                    "road_user_cost": "calculated based on disruption duration and daily road user cost",
-                    "vehicular_emission_cost": "calculated based on disruption duration and daily vehicular emission cost",
+                    "road_user_cost": "daily_ruc x disruption_days x sum_of_present_worth_factor_for_repair",
+                    "vehicular_emission_cost": "daily_emission_kgco2e x disruption_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor_for_repair",
                 },
                 "inputs": {
                     "initial_cost_of_construction": self.initial_construction_cost,
@@ -543,8 +568,8 @@ class StageCostCalculator:
                 "formulae": {
                     "replacement_cost": "cost_of_super_structure x percentage_of_super_structure_cost / 100",
                     "present_value_of_replacement_costs": "replacement_cost x present_worth_factor",
-                    "road_user_cost": "calculated based on duration of replacement and daily road user cost",
-                    "vehicular_emission_cost": "calculated based on duration of replacement and daily vehicular emission cost",
+                    "road_user_cost": "daily_ruc x duration_of_replacement_in_days x sum_of_present_worth_factor_for_replacement",
+                    "vehicular_emission_cost": "daily_emission_kgco2e x duration_of_replacement_in_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor_for_replacement",
                 },
                 "inputs": {
                     "cost_of_super_structure": cost_of_super_structure,
@@ -704,9 +729,9 @@ class StageCostCalculator:
                 "formulae": {
                     "initial_construction_cost": "initial_construction_cost",
                     "initial_material_carbon_emission_cost": "initial_carbon_cost",
-                    "initial_road_user_cost": "calculated based on construction duration and daily road user cost",
-                    "initial_vehicular_emission_cost": "calculated based on construction duration and daily vehicular emission cost",
-                    "time_cost_of_loan": "calculated based on initial construction cost, loan interest rate, and construction period",
+                    "initial_road_user_cost": "daily_ruc x duration_days x sum_of_present_worth_factor",
+                    "initial_vehicular_emission_cost": "daily_emission_kgco2e x duration_days x social_cost_of_carbon_per_kgco2e x currency_conversion x sum_of_present_worth_factor",
+                    "time_cost_of_loan": "initial_cost_of_construction x interest_rate x time_for_construction_years x investment_ratio x sum_of_present_worth_factor",
                 },
                 "inputs": {
                     "initial_construction_cost": self.initial_construction_cost,
@@ -726,9 +751,10 @@ class StageCostCalculator:
                 "road_user_cost_breakdown": ruc["debug"],
                 "total_time_cost_of_loan": time_cost_loan["breakdown"],
             }
-            dump_to_file("stage_costs_1-initial_cost_breakdown.json", breakdown)
+            if self.dump_debug_files:
+                dump_to_file("stage_costs_1-initial_cost_breakdown.json", breakdown)
 
-        return {
+        results = {
             "economic": {
                 "initial_construction_cost": self.initial_construction_cost,
                 "time_cost_of_loan": time_cost_loan["total_time_cost_of_loan"],
@@ -741,6 +767,11 @@ class StageCostCalculator:
                 "initial_road_user_cost": ruc["ruc_cost"],
             },
         }
+
+        if self.debug:
+            results["debug_breakdown"] = breakdown
+
+        return results
 
     # ██╗   ██╗███████╗███████╗    ███████╗████████╗ █████╗  ██████╗ ███████╗     ██████╗ ██████╗ ███████╗████████╗     ██████╗ █████╗ ██╗      ██████╗██╗   ██╗██╗      █████╗ ████████╗ ██████╗ ██████╗
     # ██║   ██║██╔════╝██╔════╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝ ██╔════╝    ██╔════╝██╔═══██╗██╔════╝╚══██╔══╝    ██╔════╝██╔══██╗██║     ██╔════╝██║   ██║██║     ██╔══██╗╚══██╔══╝██╔═══██╗██╔══██╗
@@ -766,19 +797,22 @@ class StageCostCalculator:
             self._replacement_costs_for_bearing_and_expansion_joint()
         )
 
+        debug_breakdown = None
         if self.debug:
-            dump_to_file(
+            debug_breakdown = {
+                "routine_inspection_costs": routine,
+                "routine_maintenance_and_carbon_costs": periodic_maintenance_and_carbon_costs,
+                "major_inspection_costs": major_inspection_costs,
+                "major_repair_carbon_and_road_user_costs": repair_cost_summary,
+                "replacement_costs_for_bearing_and_expansion_joint": replacement_costs_for_bearing_and_expansion_joint,
+            }
+            if self.dump_debug_files:
+                dump_to_file(
                 "stage_costs_2-use_stage_cost_breakdown.json",
-                {
-                    "routine_inspection_costs": routine,
-                    "routine_maintenance_and_carbon_costs": periodic_maintenance_and_carbon_costs,
-                    "major_inspection_costs": major_inspection_costs,
-                    "major_repair_carbon_and_road_user_costs": repair_cost_summary,
-                    "replacement_costs_for_bearing_and_expansion_joint": replacement_costs_for_bearing_and_expansion_joint,
-                },
-            )
+                    debug_breakdown,
+                )
 
-        return {
+        results = {
             "economic": {
                 "routine_inspection_costs": routine["total"],
                 "periodic_maintenance": periodic_maintenance_and_carbon_costs[
@@ -815,6 +849,11 @@ class StageCostCalculator:
                 ],
             },
         }
+
+        if self.debug:
+            results["debug_breakdown"] = debug_breakdown
+
+        return results
 
     # ██████╗ ███████╗ ██████╗ ██████╗ ███╗   ██╗███████╗████████╗██████╗ ██╗   ██╗ ██████╗████████╗██╗ ██████╗ ███╗   ██╗
     # ██╔══██╗██╔════╝██╔════╝██╔═══██╗████╗  ██║██╔════╝╚══██╔══╝██╔══██╗██║   ██║██╔════╝╚══██╔══╝██║██╔═══██╗████╗  ██║
@@ -857,50 +896,53 @@ class StageCostCalculator:
         time_cost = self.time_cost_loan(demolition_spwi)
         total_scrap_cost = self.total_scrap_cost * demolition_spwi
 
+        debug_breakdown = None
         if self.debug:
-            dump_to_file(
-                "stage_costs_3-Reconstruction_breakdown.json",
-                {
-                    "present_worth_factor_for_demolition": self._demolition_spwi()[
-                        "debug"
-                    ]["reconstruction_demolition_breakdown"],
-                    "demolition_and_disposal_breakdown": demolition_and_disposal[
-                        "breakdown"
-                    ],
-                    "road_user_and_vehicular_emission_costs_breakdown": road_user_and_vehicular_emission,
-                    "reconstruction_costs_breakdown": reconstruction["breakdown"],
-                    "total_demolition_and_disposal_costs": demolition_and_disposal[
-                        "total_demolition_and_disposal_costs"
-                    ],
-                    "total_demolition_and_disposal_carbon_costs": demolition_and_disposal[
-                        "total_demolition_and_disposal_carbon_costs"
-                    ],
-                    "cost_of_reconstruction_after_demolition": reconstruction[
-                        "total_construction_costs"
-                    ],
-                    "carbon_cost_of_reconstruction_after_demolition": reconstruction[
-                        "total_carbon_costs"
-                    ],
-                    "ruc_demolition": road_user_and_vehicular_emission[
-                        "demolition_road_user_cost"
-                    ],
-                    "ruc_reconstruction": reconstruction["construction_road_user_cost"],
-                    "demolition_vehicular_emission_cost": road_user_and_vehicular_emission[
-                        "demolition_vehicular_emission_cost"
-                    ],
-                    "reconstruction_vehicular_emission_cost": reconstruction[
-                        "construction_vehicular_emission_cost"
-                    ],
-                    "time_cost_of_loan": time_cost["breakdown"],
-                    "total_scrap_value": {
-                        "formula": "total_scrap_cost x demolition_spwi",
-                        "value": total_scrap_cost,
-                        "note": "This value is negative as it represents a salvage value.",
-                    },
+            debug_breakdown = {
+                "present_worth_factor_for_demolition": self._demolition_spwi()[
+                    "debug"
+                ]["reconstruction_demolition_breakdown"],
+                "demolition_and_disposal_breakdown": demolition_and_disposal[
+                    "breakdown"
+                ],
+                "road_user_and_vehicular_emission_costs_breakdown": road_user_and_vehicular_emission,
+                "reconstruction_costs_breakdown": reconstruction["breakdown"],
+                "total_demolition_and_disposal_costs": demolition_and_disposal[
+                    "total_demolition_and_disposal_costs"
+                ],
+                "total_demolition_and_disposal_carbon_costs": demolition_and_disposal[
+                    "total_demolition_and_disposal_carbon_costs"
+                ],
+                "cost_of_reconstruction_after_demolition": reconstruction[
+                    "total_construction_costs"
+                ],
+                "carbon_cost_of_reconstruction_after_demolition": reconstruction[
+                    "total_carbon_costs"
+                ],
+                "ruc_demolition": road_user_and_vehicular_emission[
+                    "demolition_road_user_cost"
+                ],
+                "ruc_reconstruction": reconstruction["construction_road_user_cost"],
+                "demolition_vehicular_emission_cost": road_user_and_vehicular_emission[
+                    "demolition_vehicular_emission_cost"
+                ],
+                "reconstruction_vehicular_emission_cost": reconstruction[
+                    "construction_vehicular_emission_cost"
+                ],
+                "time_cost_of_loan": time_cost["breakdown"],
+                "total_scrap_value": {
+                    "formula": "total_scrap_cost x demolition_spwi",
+                    "value": total_scrap_cost,
+                    "note": "This value is negative as it represents a salvage value.",
                 },
-            )
+            }
+            if self.dump_debug_files:
+                dump_to_file(
+                "stage_costs_3-Reconstruction_breakdown.json",
+                    debug_breakdown,
+                )
 
-        return {
+        results = {
             "economic": {
                 "total_demolition_and_disposal_costs": demolition_and_disposal[
                     "total_demolition_and_disposal_costs"
@@ -933,6 +975,11 @@ class StageCostCalculator:
             },
         }
 
+        if self.debug:
+            results["debug_breakdown"] = debug_breakdown
+
+        return results
+
     # ███████╗███╗   ██╗██████╗      ██████╗ ███████╗    ██╗     ██╗███████╗███████╗    ███████╗████████╗ █████╗  ██████╗ ███████╗     ██████╗ ██████╗ ███████╗████████╗███████╗
     # ██╔════╝████╗  ██║██╔══██╗    ██╔═══██╗██╔════╝    ██║     ██║██╔════╝██╔════╝    ██╔════╝╚══██╔══╝██╔══██╗██╔════╝ ██╔════╝    ██╔════╝██╔═══██╗██╔════╝╚══██╔══╝██╔════╝
     # █████╗  ██╔██╗ ██║██║  ██║    ██║   ██║█████╗      ██║     ██║█████╗  █████╗      ███████╗   ██║   ███████║██║  ███╗█████╗      ██║     ██║   ██║███████╗   ██║   ███████╗
@@ -959,38 +1006,41 @@ class StageCostCalculator:
             )
         )
         total_scrap_cost = self.total_scrap_cost * demolition_spwi
+        debug_breakdown = None
         if self.debug:
-            dump_to_file(
-                "stage_costs_4-end_of_life_breakdown.json",
-                {
-                    "present_worth_factor_for_demolition": demolition_spwi_full[
-                        "debug"
-                    ]["final_demolition_breakdown"],
-                    "demolition_and_disposal_breakdown": demolition_and_disposal[
-                        "breakdown"
-                    ],
-                    "total_demolition_and_disposal_costs": demolition_and_disposal[
-                        "total_demolition_and_disposal_costs"
-                    ],
-                    "total_demolition_and_disposal_carbon_costs": demolition_and_disposal[
-                        "total_demolition_and_disposal_carbon_costs"
-                    ],
-                    "cost_of_reconstruction_after_demolition": demolition_and_disposal[
-                        "cost_of_reconstruction_after_demolition"
-                    ],
-                    "ruc_demolition": road_user_and_vehicular_emission[
-                        "demolition_road_user_cost"
-                    ],
-                    "demolition_vehicular_emission_cost": road_user_and_vehicular_emission[
-                        "demolition_vehicular_emission_cost"
-                    ],
-                    "total_scrap_value": {
-                        "formula": "total_scrap_cost x demolition_spwi",
-                        "value": total_scrap_cost,
-                    },
+            debug_breakdown = {
+                "present_worth_factor_for_demolition": demolition_spwi_full[
+                    "debug"
+                ]["final_demolition_breakdown"],
+                "demolition_and_disposal_breakdown": demolition_and_disposal[
+                    "breakdown"
+                ],
+                "total_demolition_and_disposal_costs": demolition_and_disposal[
+                    "total_demolition_and_disposal_costs"
+                ],
+                "total_demolition_and_disposal_carbon_costs": demolition_and_disposal[
+                    "total_demolition_and_disposal_carbon_costs"
+                ],
+                "cost_of_reconstruction_after_demolition": demolition_and_disposal[
+                    "cost_of_reconstruction_after_demolition"
+                ],
+                "ruc_demolition": road_user_and_vehicular_emission[
+                    "demolition_road_user_cost"
+                ],
+                "demolition_vehicular_emission_cost": road_user_and_vehicular_emission[
+                    "demolition_vehicular_emission_cost"
+                ],
+                "total_scrap_value": {
+                    "formula": "total_scrap_cost x demolition_spwi",
+                    "value": total_scrap_cost,
                 },
-            )
-        return {
+            }
+            if self.dump_debug_files:
+                dump_to_file(
+                "stage_costs_4-end_of_life_breakdown.json",
+                    debug_breakdown,
+                )
+        results = {
             "economic": {
                 "total_demolition_and_disposal_costs": demolition_and_disposal[
                     "total_demolition_and_disposal_costs"
@@ -1011,3 +1061,8 @@ class StageCostCalculator:
                 ],
             },
         }
+
+        if self.debug:
+            results["debug_breakdown"] = debug_breakdown
+
+        return results

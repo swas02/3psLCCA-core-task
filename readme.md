@@ -150,6 +150,16 @@ python -m src.examples.from_dict.example
 
 Study the output and the `debug` JSON files dumped (e.g., `A0_Core_Inputs.json`, `Stage_Cost_Calculator_Inputs.json`) to understand the data structure your report generator will consume.
 
+### Manual LaTeX Compile Check
+
+After generating `LCCA_Report.tex`, validate the document with:
+
+```bash
+pdflatex -interaction=nonstopmode -halt-on-error LCCA_Report.tex
+```
+
+If `pdflatex` is not found, ensure your TeX distribution is installed and added to `PATH`.
+
 ---
 
 ## Files to Read Before Starting
