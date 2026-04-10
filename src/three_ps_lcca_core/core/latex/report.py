@@ -126,6 +126,13 @@ class LatexReportGenerator:
         Adds title to document and a table of project parameters
         Returns:
         """
+
+        tex = [
+            r"\maketitle",
+            r"\vspace{2em}",
+            r"\tableofcontents",
+            r"\newpage"
+        ]
         gen_params = self.data.get('inputs', {}).get('input_data', {}).get('general_parameters', {})
 
         required_parameters = [
@@ -137,16 +144,14 @@ class LatexReportGenerator:
             "currency_conversion"
         ]
 
-        tex = [
-            r"\maketitle",
-            r"\vspace{3em}",
+        tex.extend([
             r"\section{Project Parameters}",
             r"\begin{center}",
             r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}",
             r"\toprule",
             r"\textbf{Parameter} & \textbf{Value} \\",
             r"\midrule"
-        ]
+        ])
 
         for param in required_parameters:
             val = gen_params.get(param,"N/A")
@@ -158,6 +163,8 @@ class LatexReportGenerator:
             r"\bottomrule",
             r"\end{tabular*}",
             r"\end{center}",
+            r"\vfill",
+            r"\newpage"
         ])
 
         self.tex_document.extend(tex)
