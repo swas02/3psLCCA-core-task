@@ -1,0 +1,577 @@
+\documentclass{article}
+    \usepackage[utf8]{inputenc}
+    \usepackage{geometry}
+    \geometry{a4paper, margin=1in}
+    \usepackage{amsmath}
+    \usepackage{booktabs} 
+    \usepackage{longtable}
+
+    \title{Life Cycle Cost Analysis Report}
+    \author{3psLCCA Engine}
+    \date{\today}
+
+    \begin{document}
+    
+\maketitle
+\vspace{2em}
+\tableofcontents
+\newpage
+\section{Project Parameters}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Service Life Years & 75 \\
+Analysis Period Years & 150 \\
+Discount Rate Percent & 6.70 \\
+Inflation Rate Percent & 5.15 \\
+Interest Rate Percent & 7.75 \\
+Currency Conversion & 88.73 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vfill
+\newpage
+\section{Construction Cost Inputs}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Initial Construction Cost & 12843979.44 \\
+Initial Carbon Emissions Cost & 2065434.91 \\
+Superstructure Construction Cost & 9356038.92 \\
+Total Scrap Value & 2164095.02 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{2em}
+\section{Initial Stage}
+\subsection{Summary of Results}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Cost Component} & \textbf{Computed Value} \\
+\midrule
+Initial Construction Cost & 12843979.44 \\
+Initial Material Carbon Emission Cost & 2065434.91 \\
+Initial Road User Cost & 20064546.22 \\
+Initial Vehicular Emission Cost & 923557.70 \\
+Time Cost Of Loan & 215671.82 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{2em}
+\subsection{Construction Costs}
+\subsubsection{Initial Construction Cost}
+\textbf{Method:} Calculated based on initial construction cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial construction cost: 12843979.44
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Initial Construction Cost} = Initial\;Construction\;Cost $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Initial Construction Cost = 12843979.44}\\[1em]
+\subsubsection{Initial Material Carbon Emission Cost}
+\textbf{Method:} Calculated based on initial carbon cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial carbon cost: 2065434.91
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Initial Material Carbon Emission Cost} = Initial\;Carbon\;Cost $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2065434.91 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Initial Material Carbon Emission Cost = 2065434.91}\\[1em]
+\subsection{Road User Costs}
+\subsubsection{Initial Road User Cost}
+\textbf{Method:} Calculated based on construction duration and daily road user cost \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Duration days: 156.00
+    \item Construction period in years: 0.43
+    \item Daily ruc: 128618.89
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Initial Road User Cost = 20064546.22}\\[1em]
+\subsubsection{Initial Vehicular Emission Cost}
+\textbf{Method:} Calculated based on construction duration and daily vehicular emission cost \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Duration days: 156.00
+    \item Construction period in years: 0.43
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Initial Vehicular Emission Cost = 923557.70}\\[1em]
+\subsection{Total Time Cost of Loan}
+\subsubsection{Time Cost Of Loan}
+\textbf{Method:} Calculated based on initial cost of construction, interest rate, time for construction years, investment ratio and sum of present worth factor. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Interest rate: 0.08
+    \item Time for construction years: 0.43
+    \item Investment ratio: 0.50
+    \item Sum of present worth factor: 1
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Time Cost Of Loan} = Initial\;Cost\;Of\;Construction\;\times\;Interest\;Rate\;\times\;Time\;For\;Construction\;Years\;\times\;Investment\;Ratio\;\times\;Sum\;Of\;Present\;Worth\;Factor $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;0.08\;\times\;0.43\;\times\;0.50\;\times\;1 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 215671.82 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Time Cost Of Loan = 215671.82}\\[1em]
+\section{Use Stage}
+\subsection{Summary of Results}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Cost Component} & \textbf{Computed Value} \\
+\midrule
+Total maintenance costs & 789281.80 \\
+Total carbon costs & 126924.07 \\
+Total major inspection costs & 717528.91 \\
+Total major repair costs & 2920720.92 \\
+Total major repair carbon costs & 25832.39 \\
+Total major repair road user costs & 26323141.21 \\
+Total major repair vehicular emission costs & 1211636.67 \\
+Total replacement costs & 1817410.56 \\
+Total replacement road user costs & 399747.50 \\
+Total replacement vehicular emission costs & 18400.11 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{1em}
+\subsection{Routine Inspection Costs}
+\subsubsection{Routine Inspection Cost Per Year}
+\textbf{Method:} Calculated based on initial cost of construction and percentage of initial construction cost per year. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Percentage of initial construction cost per year: 0.10
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Routine Inspection Cost Per Year} = Initial\;Cost\;Of\;Construction\;\times\;Percentage\;Of\;Initial\;Construction\;Cost\;Per\;Year\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;0.10\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843.98 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Routine Inspection Cost Per Year = 12843.98}\\[1em]
+\subsection{Routine Maintenance And Carbon Costs}
+\subsubsection{Routine Maintenance Cost Per Year}
+\textbf{Method:} Calculated based on initial cost of construction and percentage of initial construction cost per year. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Percentage of initial construction cost per year: 0.55
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Routine Maintenance Cost Per Year} = Initial\;Cost\;Of\;Construction\;\times\;Percentage\;Of\;Initial\;Construction\;Cost\;Per\;Year\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;0.55\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 70641.89 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Routine Maintenance Cost Per Year = 70641.89}\\[1em]
+\subsubsection{Routine Carbon Cost Per Year}
+\textbf{Method:} Calculated based on cost of initial carbon emissions in and percentage of initial cabron emission cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Cost of initial carbon emissions in: 2065434.91
+    \item Percentage of initial cabron emission cost: 0.55
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Routine Carbon Cost Per Year} = Cost\;Of\;Initial\;Carbon\;Emissions\;In\;\times\;Percentage\;Of\;Initial\;Cabron\;Emission\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2065434.91\;\times\;0.55\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 11359.89 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Routine Carbon Cost Per Year = 11359.89}\\[1em]
+\subsection{Major Inspection Costs}
+\subsubsection{Major Inspection Cost}
+\textbf{Method:} Calculated based on initial cost of construction and percentage of initial construction cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Percentage of initial construction cost: 0.50
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Major Inspection Cost} = Initial\;Cost\;Of\;Construction\;\times\;Percentage\;Of\;Initial\;Construction\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;0.50\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 64219.90 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Major Inspection Cost = 64219.90}\\[1em]
+\subsection{Major Repair Carbon And Road User Costs}
+\subsubsection{Major Repair Cost}
+\textbf{Method:} Calculated based on initial cost of construction and percentage of initial construction cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Percentage of initial construction cost: 10
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Major Repair Cost} = Initial\;Cost\;Of\;Construction\;\times\;Percentage\;Of\;Initial\;Construction\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;10\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 1284397.94 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Major Repair Cost = 1284397.94}\\[1em]
+\subsubsection{Major Repair Carbon Cost}
+\textbf{Method:} Calculated based on cost of initial carbon emissions in and percentage of initial carbon emission cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Cost of initial carbon emissions in: 2065434.91
+    \item Percentage of initial carbon emission cost: 0.55
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Major Repair Carbon Cost} = Cost\;Of\;Initial\;Carbon\;Emissions\;In\;\times\;Percentage\;Of\;Initial\;Carbon\;Emission\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2065434.91\;\times\;0.55\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 11359.89 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Major Repair Carbon Cost = 11359.89}\\[1em]
+\subsubsection{Road User Cost}
+\textbf{Method:} Calculated based on disruption duration and daily road user cost \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Repairs duration months: 3
+    \item Duration: 3
+    \item Duration days: 90
+    \item Daily ruc: 128618.89
+    \item Disruption: 90
+    \item Daily: 128618.89
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Road User Cost = 26323141.21}\\[1em]
+\subsubsection{Vehicular Emission Cost}
+\textbf{Method:} Calculated based on disruption duration and daily vehicular emission cost \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Repairs duration months: 3
+    \item Duration: 3
+    \item Duration days: 90
+    \item Cost of initial carbon emissions in: 2065434.91
+    \item Percentage of initial carbon emission cost: 0.55
+    \item Disruption: 90
+    \item Daily: 128618.89
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Vehicular Emission Cost = 1211636.67}\\[1em]
+\subsection{Replacement Costs For Bearing And Expansion Joint}
+\subsubsection{Replacement Cost}
+\textbf{Method:} Calculated based on cost of super structure and percentage of super structure cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Cost of super structure: 9356038.92
+    \item Percentage of super structure cost: 12.50
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Replacement Cost} = Cost\;Of\;Super\;Structure\;\times\;Percentage\;Of\;Super\;Structure\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 9356038.92\;\times\;12.50\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 1169504.86 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Replacement Cost = 1169504.86}\\[1em]
+\subsubsection{Road User Cost}
+\textbf{Method:} Calculated based on duration of replacement and daily road user cost \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Duration of replacement in days: 2
+    \item Duration: 2
+    \item Duration days: 2
+    \item Daily ruc: 128618.89
+    \item Replacement: 25
+    \item Daily: 128618.89
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Road User Cost = 399747.50}\\[1em]
+\subsubsection{Vehicular Emission Cost}
+\textbf{Method:} Calculated based on duration of replacement and daily vehicular emission cost \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Duration of replacement in days: 2
+    \item Duration: 2
+    \item Duration days: 2
+    \item Replacement: 25
+    \item Daily: 128618.89
+\end{itemize}
+\vspace{0.5cm}
+\textbf{Vehicular Emission Cost = 18400.11}\\[1em]
+\newpage
+\section{Reconstruction Stage}
+\subsection{Discounting Logic}
+In Life Cycle Cost Analysis (LCCA), future expenditures cannot be directly added to current costs due to the time value of money. The Reconstruction Stage involves major capital outlays and road user disruptions occurring at specific intervals over the structure's service life. To ensure an equitable economic comparison, these future nominal costs must be converted to their equivalent Present Value. 
+This conversion is achieved by applying a Single Payment Present Worth Factor (PWF) to all costs incurred during a given reconstruction cycle. The PWF is mathematically derived from the predetermined discount rate and the exact year the reconstruction takes place. By discounting these future costs back to the base year (Year 0), they can be accurately aggregated into the overall lifecycle economic model. The applied PWFs for scheduled reconstruction cycles are detailed in the summary table below.\\[1em]
+\subsection{Summary of Results}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Cost Component / Parameter} & \textbf{Computed Value} \\
+\midrule
+Total Demolition And Disposal Costs & 425135.72 \\
+Total Demolition And Disposal Carbon Costs & 68365.90 \\
+Cost Of Reconstruction After Demolition & 4251357.19 \\
+Carbon Cost Of Reconstruction After Demolition & 683658.96 \\
+Ruc Demolition & 1277185.54 \\
+Ruc Reconstruction & 6641364.80 \\
+Demolition Vehicular Emission Cost & 58788.00 \\
+Reconstruction Vehicular Emission Cost & 305697.60 \\
+Time Cost Of Loan & 71387.37 \\
+Total Scrap Value & -716315.45 \\
+\midrule
+Present Worth Factor (Year 75.52) & 0.33 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{2em}
+\subsection{Demolition And Disposal Breakdown}
+\subsubsection{Demolition Cost}
+\textbf{Method:} Calculated based on initial cost of construction and percentage of initial construction cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Percentage of initial construction cost: 10
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Demolition Cost} = Initial\;Cost\;Of\;Construction\;\times\;Percentage\;Of\;Initial\;Construction\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;10\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 1284397.94 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Demolition Cost = 1284397.94}\\[1em]
+\subsubsection{Demolition Carbon Cost}
+\textbf{Method:} Calculated based on cost of initial carbon emissions in and percentage of initial carbon emission cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Cost of initial carbon emissions in: 2065434.91
+    \item Percentage of initial carbon emission cost: 10
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Demolition Carbon Cost} = Cost\;Of\;Initial\;Carbon\;Emissions\;In\;\times\;Percentage\;Of\;Initial\;Carbon\;Emission\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2065434.91\;\times\;10\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 206543.49 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Demolition Carbon Cost = 206543.49}\\[1em]
+\subsection{Reconstruction Costs Breakdown}
+\subsubsection{Present Value Of Construction Costs}
+\textbf{Method:} Calculated based on initial cost of construction and sum of present worth factor. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Sum of present worth factor: 0.33
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Present Value Of Construction Costs} = Initial\;Cost\;Of\;Construction\;\times\;Sum\;Of\;Present\;Worth\;Factor $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;0.33 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 4251357.19 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Present Value Of Construction Costs = 4251357.19}\\[1em]
+\subsubsection{Present Value Of Carbon Costs}
+\textbf{Method:} Calculated based on cost of initial carbon emissions in and sum of present worth factor. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Cost of initial carbon emissions in: 2065434.91
+    \item Sum of present worth factor: 0.33
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Present Value Of Carbon Costs} = Cost\;Of\;Initial\;Carbon\;Emissions\;In\;\times\;Sum\;Of\;Present\;Worth\;Factor $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2065434.91\;\times\;0.33 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 683658.96 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Present Value Of Carbon Costs = 683658.96}\\[1em]
+\subsection{Time Cost Of Loan}
+\subsubsection{Time Cost Of Loan}
+\textbf{Method:} Calculated based on initial cost of construction, interest rate, time for construction years, investment ratio and sum of present worth factor. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Interest rate: 0.08
+    \item Time for construction years: 0.43
+    \item Investment ratio: 0.50
+    \item Sum of present worth factor: 0.33
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Time Cost Of Loan} = Initial\;Cost\;Of\;Construction\;\times\;Interest\;Rate\;\times\;Time\;For\;Construction\;Years\;\times\;Investment\;Ratio\;\times\;Sum\;Of\;Present\;Worth\;Factor $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;0.08\;\times\;0.43\;\times\;0.50\;\times\;0.33 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 71387.37 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Time Cost Of Loan = 71387.37}\\[1em]
+\subsubsection{Total Scrap Value}
+\textbf{Input Values:}
+\begin{itemize}
+    \item Total scrap cost: 2164095.02
+    \item Demolition spwi: 0.33
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Total Scrap Value} = Total\;Scrap\;Cost\;\times\;Demolition\;Spwi $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2164095.02\;\times\;0.33 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 716315.45 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Total Scrap Value = 716315.45}\\[1em]
+\textbf{Note:} \textit{This value is negative as it represents a salvage value.}\\[1em]
+\newpage
+\section{End-of-Life Stage}
+\subsection{End-of-Life Discounting Logic}
+The End-of-Life Stage represents the final phase of the structure's lifecycle, encompassing demolition, site clearance, and the recovery of salvageable materials. Because these events occur decades into the future—at the absolute end of the designated analysis period—their nominal costs must be heavily discounted to reflect their true present economic impact. 
+A terminal Present Worth Factor (PWF) is calculated for the final year of service and applied to all demolition, disposal, and environmental mitigation costs. Furthermore, the recovered scrap value of the structural materials is also discounted to its present value. Because scrap value represents a financial return at the end of the project, it acts as an economic benefit and is mathematically treated as a negative cost, thereby reducing the grand total of the lifecycle costs. The applied terminal PWF is detailed in the summary table below.\\[1em]
+\subsection{Summary of Results}
+\begin{center}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Cost Component / Parameter} & \textbf{Computed Value} \\
+\midrule
+Total Demolition And Disposal Costs & 142568.17 \\
+Total Demolition And Disposal Carbon Costs & 22926.33 \\
+Cost Of Reconstruction After Demolition & 1425681.72 \\
+Ruc Demolition & 428300.89 \\
+Demolition Vehicular Emission Cost & 19714.40 \\
+Total Scrap Value & -240214.55 \\
+\midrule
+Present Worth Factor (Year 150) & 0.11 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{2em}
+\subsection{Demolition And Disposal}
+\subsubsection{Demolition Cost}
+\textbf{Method:} Calculated based on initial cost of construction and percentage of initial construction cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Initial cost of construction: 12843979.44
+    \item Percentage of initial construction cost: 10
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Demolition Cost} = Initial\;Cost\;Of\;Construction\;\times\;Percentage\;Of\;Initial\;Construction\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 12843979.44\;\times\;10\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 1284397.94 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Demolition Cost = 1284397.94}\\[1em]
+\subsubsection{Demolition Carbon Cost}
+\textbf{Method:} Calculated based on cost of initial carbon emissions in and percentage of initial carbon emission cost. \\[1em]
+\textbf{Input Values:}
+\begin{itemize}
+    \item Cost of initial carbon emissions in: 2065434.91
+    \item Percentage of initial carbon emission cost: 10
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Demolition Carbon Cost} = Cost\;Of\;Initial\;Carbon\;Emissions\;In\;\times\;Percentage\;Of\;Initial\;Carbon\;Emission\;Cost\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2065434.91\;\times\;10\;/\;100 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 206543.49 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Demolition Carbon Cost = 206543.49}\\[1em]
+\subsubsection{Total Scrap Value}
+\textbf{Input Values:}
+\begin{itemize}
+    \item Total scrap cost: 2164095.02
+    \item Demolition spwi: 0.11
+\end{itemize}
+\vspace{0.5cm}
+\begin{flushleft} $\displaystyle \text{Total Scrap Value} = Total\;Scrap\;Cost\;\times\;Demolition\;Spwi $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 2164095.02\;\times\;0.11 $ \end{flushleft}
+\begin{flushleft} $\displaystyle = 240214.55 $ \end{flushleft}
+\vspace{0.5cm}
+\textbf{Total Scrap Value = 240214.55}\\[1em]
+\newpage
+\section{Grand Summary of Life Cycle Costs}
+The following tables aggregate the total lifecycle costs computed across all four operational stages. 
+The impacts have been rigorously categorized into \textbf{Economic}, \textbf{Environmental}, and \textbf{Social} factors to reflect a comprehensive Triple Bottom Line assessment. 
+Note that any end-of-life or reconstruction scrap/salvage values have been applied as negative costs (economic benefits).\\[1em]
+\subsection*{Initial Stage}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Category / Component} & \textbf{Computed Value} \\
+\midrule
+\textbf{\textit{Economic}} & \\
+\hspace{0.5cm} Initial Construction Cost & 12,843,979.44 \\
+\hspace{0.5cm} Time Cost Of Loan & 215,671.82 \\
+\textbf{\textit{Environmental}} & \\
+\hspace{0.5cm} Initial Material Carbon Emission Cost & 2,065,434.91 \\
+\hspace{0.5cm} Initial Vehicular Emission Cost & 923,557.70 \\
+\textbf{\textit{Social}} & \\
+\hspace{0.5cm} Initial Road User Cost & 20,064,546.22 \\
+\midrule
+\textbf{Initial Stage Subtotal} & \textbf{36,113,190.09} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{1em}
+\subsection*{Use Stage}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Category / Component} & \textbf{Computed Value} \\
+\midrule
+\textbf{\textit{Economic}} & \\
+\hspace{0.5cm} Routine Inspection Costs & 762,521.37 \\
+\hspace{0.5cm} Periodic Maintenance & 71,387.37 \\
+\hspace{0.5cm} Major Inspection Costs & 717,528.91 \\
+\hspace{0.5cm} Major Repair Cost & 2,920,720.92 \\
+\hspace{0.5cm} Replacement Costs For Bearing And Expansion Joint & 71,387.37 \\
+\textbf{\textit{Environmental}} & \\
+\hspace{0.5cm} Periodic Carbon Costs & 71,387.37 \\
+\hspace{0.5cm} Major Repair Material Carbon Emission Costs & 71,387.37 \\
+\hspace{0.5cm} Major Repair Vehicular Emission Costs & 1,211,636.67 \\
+\hspace{0.5cm} Vehicular Emission Costs For Replacement Of Bearing And Expansion Joint & 71,387.37 \\
+\textbf{\textit{Social}} & \\
+\hspace{0.5cm} Major Repair Road User Costs & 26,323,141.21 \\
+\hspace{0.5cm} Road User Costs For Replacement Of Bearing And Expansion Joint & 71,387.37 \\
+\midrule
+\textbf{Use Stage Subtotal} & \textbf{32,363,873.32} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{1em}
+\subsection*{Reconstruction Stage}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Category / Component} & \textbf{Computed Value} \\
+\midrule
+\textbf{\textit{Economic}} & \\
+\hspace{0.5cm} Total Demolition And Disposal Costs & 425,135.72 \\
+\hspace{0.5cm} Cost Of Reconstruction After Demolition & 4,251,357.19 \\
+\hspace{0.5cm} Total Scrap Value & -716,315.45 \\
+\hspace{0.5cm} Time Cost Of Loan & 71,387.37 \\
+\textbf{\textit{Environmental}} & \\
+\hspace{0.5cm} Carbon Costs Demolition And Disposal & 68,365.90 \\
+\hspace{0.5cm} Carbon Cost Of Reconstruction After Demolition & 683,658.96 \\
+\hspace{0.5cm} Demolition Vehicular Emission Cost & 58,788.00 \\
+\hspace{0.5cm} Reconstruction Vehicular Emission Cost & 305,697.60 \\
+\textbf{\textit{Social}} & \\
+\hspace{0.5cm} Ruc Demolition & 1,277,185.54 \\
+\hspace{0.5cm} Ruc Reconstruction & 6,641,364.80 \\
+\midrule
+\textbf{Reconstruction Stage Subtotal} & \textbf{13,066,625.63} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{1em}
+\subsection*{End-of-Life Stage}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\textbf{Category / Component} & \textbf{Computed Value} \\
+\midrule
+\textbf{\textit{Economic}} & \\
+\hspace{0.5cm} Total Demolition And Disposal Costs & 142,568.17 \\
+\hspace{0.5cm} Total Scrap Value & -240,214.55 \\
+\textbf{\textit{Environmental}} & \\
+\hspace{0.5cm} Carbon Costs Demolition And Disposal & 22,926.33 \\
+\hspace{0.5cm} Demolition Vehicular Emission Cost & 19,714.40 \\
+\textbf{\textit{Social}} & \\
+\hspace{0.5cm} Ruc Demolition & 428,300.89 \\
+\midrule
+\textbf{End-of-Life Stage Subtotal} & \textbf{373,295.24} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\vspace{1em}
+\vfill
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+\Large \textbf{Grand Total Life Cycle Cost} & \Large \textbf{81,916,984.28} \\
+\bottomrule
+\end{tabular*}
+\end{center}
+\end{document}
