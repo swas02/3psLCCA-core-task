@@ -1,0 +1,52 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\geometry{margin=1in}
+
+\title{\textbf{Life Cycle Cost Analysis Report}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Project Parameters}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Service Life (Years) & ${service_life_years} \\
+Analysis Period (Years) & ${analysis_period_years} \\
+Discount Rate (\%) & ${discount_rate_percent} \\
+Inflation Rate (\%) & ${inflation_rate_percent} \\
+Interest Rate (\%) & ${interest_rate_percent} \\
+Currency Conversion & ${currency_conversion} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Construction Cost Inputs}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Cost} \\
+\midrule
+Initial Construction Cost & ${initial_construction_cost} \\
+Initial Carbon Emissions Cost & ${initial_carbon_emissions_cost} \\
+Superstructure Construction Cost & ${superstructure_construction_cost} \\
+Total Scrap Value & ${total_scrap_value} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+${dynamic_content}
+
+\end{document}
