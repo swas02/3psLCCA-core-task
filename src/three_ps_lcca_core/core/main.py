@@ -5,8 +5,8 @@ from ..inputs.input_global import InputGlobalMetaData
 
 
 def run_full_lcc_analysis(input_data,construction_costs,debug=False, latex_report=False,latex_output_path=None):
-    if latex_report:
-        debug = True
+    requested_debug = debug
+    internal_debug = debug or latex_report
     
     
     """
@@ -41,7 +41,7 @@ def run_full_lcc_analysis(input_data,construction_costs,debug=False, latex_repor
         raise TypeError("input_data must be a dict or InputGlobalMetaData.")
 
     # --- 3. Dump all normalised inputs for debugging ---
-    if debug:
+    if requested_debug:
         dump_to_file(
             "A0_Core_Inputs.json",
             {"input_data": input_data, "construction_costs": construction_costs},
@@ -62,17 +62,18 @@ def run_full_lcc_analysis(input_data,construction_costs,debug=False, latex_repor
     stage_params = input_data.get("maintenance_and_stage_parameters", {}).copy()
     stage_params["general"] = input_data.get("general_parameters", {})
 
-    construction_costs["daily_road_user_cost_with_vehicular_emissions"] = ruc_results
+    stage_construction_costs = dict(construction_costs)
+    stage_construction_costs["daily_road_user_cost_with_vehicular_emissions"] = ruc_results
 
-    if debug:
+    if requested_debug:
         dump_to_file(
             "Stage_Cost_Calculator_Inputs.json",
-            {"stage_params": stage_params, "construction_costs": construction_costs},
+            {"stage_params": stage_params, "construction_costs": stage_construction_costs},
         )
         dump_to_file("A0_Validation_report.json", validation_report)
 
     # --- 7. Initialize and Run LCC Calculations ---
-    stage_calc = StageCostCalculator(stage_params, construction_costs, debug)
+    stage_calc = StageCostCalculator(stage_params, stage_construction_costs, internal_debug)
     result = {
     "initial_stage": stage_calc.initial_cost_calculator(),
     "use_stage": stage_calc.use_stage_cost_calculator(),
@@ -83,5 +84,10 @@ def run_full_lcc_analysis(input_data,construction_costs,debug=False, latex_repor
     }
     if latex_report:
         from .latex.report import generate_latex_report
-        generate_latex_report(result, latex_output_path)
+        generate_latex_report(
+            data=result,
+            output_path=latex_output_path or "LCCA_Report.tex",
+            input_data=input_data,
+            construction_costs=construction_costs,
+        )
     return result

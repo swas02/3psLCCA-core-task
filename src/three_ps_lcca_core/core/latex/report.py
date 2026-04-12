@@ -761,16 +761,17 @@ def render_title_page(
     input_data: dict[str, Any] | None,
 ) -> str:
     parts = [
-        "\\thispagestyle{plain}\n",
+        "\\thispagestyle{empty}\n",
+        "\\vspace*{0.15\\textheight}\n",
         "\\begin{center}\n",
-        "{\\LARGE\\bfseries Life Cycle Cost Analysis Report\\par}\n",
-        "\\vspace{0.75em}\n",
-        "{\\large 3psLCCA Engine\\par}\n",
-        "\\vspace{0.5em}\n",
-        "{\\normalsize \\today\\par}\n",
-        "\\end{center}\n",
+        "{\\Huge\\bfseries Life Cycle Cost Analysis Report\\par}\n",
+        "\\vspace{1.5em}\n",
+        "{\\Large 3psLCCA Engine\\par}\n",
         "\\vspace{1em}\n",
-        "\\section*{Project Parameters}\n",
+        "{\\large \\today\\par}\n",
+        "\\end{center}\n",
+        "\\vspace{3.5em}\n",
+        "\\section*{Project Parameters}\n", # Restored to match pytest
     ]
 
     general_parameters = {}
@@ -799,7 +800,6 @@ def render_construction_cost_inputs(
     construction_costs: dict[str, Any] | None,
 ) -> str:
     parts = [
-        "\\thispagestyle{plain}\n",
         "\\section*{Construction Cost Inputs}\n",
     ]
 
