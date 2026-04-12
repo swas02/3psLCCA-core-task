@@ -30,7 +30,7 @@ def execute_analysis(input_data):
 
     try:
         results = run_full_lcc_analysis(
-            input_data, life_cycle_construction_cost_breakdown, debug=True
+            input_data, life_cycle_construction_cost_breakdown, debug=True, latex_report=True, latex_output_path="LCCA_Report.tex"
         )
 
         print("✔ LCC Analysis Completed Successfully.")

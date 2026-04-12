@@ -1,0 +1,430 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\geometry{margin=1in}
+
+\title{\textbf{Life Cycle Cost Analysis Report}}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Project Parameters}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Service Life (Years) & 75.00 \\
+Analysis Period (Years) & 150.00 \\
+Discount Rate (\%) & 6.70 \\
+Inflation Rate (\%) & 5.15 \\
+Interest Rate (\%) & 7.75 \\
+Currency Conversion & 88.73 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Construction Cost Inputs}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Item} & \textbf{Cost} \\
+\midrule
+Initial Construction Cost & 12,843,979.44 \\
+Initial Carbon Emissions Cost & 2,065,434.91 \\
+Superstructure Construction Cost & 9,356,038.92 \\
+Total Scrap Value & 2,164,095.02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Placeholder for complex dynamic content we will build later
+\section{Initial Stage Costs}
+
+\vspace{1em}
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Initial Stage Component} & \textbf{Cost} \\
+\midrule
+Initial Construction Cost & 12,843,979.44 \\
+Time Cost Of Loan & 215,671.82 \\
+Initial Material Carbon Emission Cost & 2,065,434.91 \\
+Initial Vehicular Emission Cost & 923,557.70 \\
+Initial Road User Cost & 20,064,546.22 \\
+\midrule
+\textbf{Stage Total} & \textbf{36,113,190.09} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{1em}
+
+\subsection{Initial Construction Summary}
+\textbf{Description:} This step computes the Initial Construction Summary by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Initial Construction Cost}: Initial Construction Cost
+    \\ \textit{Substitution}: 12,843,979.44
+    \item \textbf{Initial Material Carbon Emission Cost}: Initial Carbon Cost
+    \\ \textit{Substitution}: 2,065,434.91
+    \item \textbf{Initial Road User Cost}: Calculated Based On Construction Duration And Daily Road User Cost
+    \\ \textit{Substitution}: 156.00 Days $\times$ 128,618.89 Daily Cost
+    \item \textbf{Initial Vehicular Emission Cost}: Calculated Based On Construction Duration And Daily Vehicular Emission Cost
+    \\ \textit{Substitution}: 156.00 Days $\times$ Daily Emission Cost
+    \item \textbf{Time Cost Of Loan}: Calculated Based On Initial Construction Cost, Loan Interest Rate, And Construction Period
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.08 $\times$ 0.43
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Construction Cost: 12,843,979.44
+    \item Initial Carbon Cost: 2,065,434.91
+    \item Construction Period In Years: 0.43
+    \item Days Per Month: 30.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Initial Road User Cost}: 20,064,546.22
+    \item \textbf{Initial Vehicular Emission Cost}: 923,557.70
+    \item \textbf{Time Cost Of Loan}: 215,671.82
+\end{itemize}
+
+
+\subsection{Time Cost Of Loan}
+\textbf{Description:} This step computes the Time Cost Of Loan by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Time Cost Of Loan}: Initial Cost Of Construction $\times$ Interest Rate $\times$ Time For Construction Years $\times$ Investment Ratio $\times$ Sum Of Present Worth Factor
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.08 $\times$ 0.43 $\times$ 0.50 $\times$ 1.00
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Interest Rate: 0.08
+    \item Time For Construction Years: 0.43
+    \item Investment Ratio: 0.50
+    \item Sum Of Present Worth Factor: 1.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Time Cost Of Loan}: 215,671.82
+\end{itemize}
+
+
+\section{Use Stage Costs}
+
+\vspace{1em}
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Use Stage Component} & \textbf{Cost} \\
+\midrule
+Routine Inspection Costs & 762,521.37 \\
+Periodic Maintenance & 789,281.80 \\
+Major Inspection Costs & 717,528.91 \\
+Major Repair Cost & 2,920,720.92 \\
+Replacement Costs For Bearing And Expansion Joint & 1,817,410.56 \\
+Periodic Carbon Costs & 126,924.07 \\
+Major Repair Material Carbon Emission Costs & 25,832.39 \\
+Major Repair Vehicular Emission Costs & 1,211,636.67 \\
+Vehicular Emission Costs For Replacement Of Bearing And Expansion Joint & 18,400.11 \\
+Major Repair Road User Costs & 26,323,141.21 \\
+Road User Costs For Replacement Of Bearing And Expansion Joint & 399,747.50 \\
+\midrule
+\textbf{Stage Total} & \textbf{35,113,145.53} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{1em}
+
+\subsection{Routine Inspection Costs}
+\textbf{Description:} This step computes the Routine Inspection Costs by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Routine Inspection Cost Per Year}: Initial Cost Of Construction $\times$ Percentage Of Initial Construction Cost Per Year$\div$100
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.10 $\div$ 100
+    \item \textbf{Present Value Of Routine Inspection Costs}: Routine Inspection Cost Per Year $\times$ Present Worth Factor
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Percentage Of Initial Construction Cost Per Year: 0.10
+    \item Interval In Years: 1.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Routine Inspection Cost Per Year}: 12,843.98
+    \item \textbf{Sum Of Present Worth Factor}: 59.37
+\end{itemize}
+
+
+\subsection{Routine Maintenance And Carbon Costs}
+\textbf{Description:} This step computes the Routine Maintenance And Carbon Costs by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Routine Maintenance Cost Per Year}: Initial Cost Of Construction $\times$ Percentage Of Initial Construction Cost Per Year$\div$100
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.55 $\div$ 100
+    \item \textbf{Routine Carbon Cost Per Year}: Cost Of Initial Carbon Emissions In $\times$ Percentage Of Initial Cabron Emission Cost$\div$100
+    \\ \textit{Substitution}: 2,065,434.91 $\times$ 0.55 $\div$ 100
+    \item \textbf{Present Value Of Routine Maintenance Costs}: Routine Maintenance Cost Per Year $\times$ Present Worth Factor
+    \item \textbf{Present Value Of Routine Carbon Costs}: Routine Carbon Cost Per Year $\times$ Present Worth Factor
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Cost Of Initial Carbon Emissions In: 2,065,434.91
+    \item Percentage Of Initial Construction Cost Per Year: 0.55
+    \item Percentage Of Initial Carbon Emission Cost: 0.55
+    \item Interval In Years: 5.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Routine Maintenance Cost Per Year}: 70,641.89
+    \item \textbf{Routine Carbon Cost Per Year}: 11,359.89
+    \item \textbf{Sum Of Present Worth Factor}: 11.17
+\end{itemize}
+
+
+\subsection{Major Inspection Costs}
+\textbf{Description:} This step computes the Major Inspection Costs by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Major Inspection Cost}: Initial Cost Of Construction $\times$ Percentage Of Initial Construction Cost$\div$100
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.50 $\div$ 100
+    \item \textbf{Present Value Of Major Inspection Costs}: Major Inspection Cost $\times$ Present Worth Factor
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Percentage Of Initial Construction Cost For Inspection: 0.50
+    \item Interval For Repair And Rehabitation In Years For Inspection: 5.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Major Inspection Cost}: 64,219.90
+    \item \textbf{Sum Of Present Worth Factor For Inspection}: 11.17
+\end{itemize}
+
+
+\subsection{Major Repair Carbon And Road User Costs}
+\textbf{Description:} This step computes the Major Repair Carbon And Road User Costs by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Major Repair Cost}: Initial Cost Of Construction $\times$ Percentage Of Initial Construction Cost$\div$100
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 10.00 $\div$ 100
+    \item \textbf{Major Repair Carbon Cost}: Cost Of Initial Carbon Emissions In $\times$ Percentage Of Initial Carbon Emission Cost$\div$100
+    \\ \textit{Substitution}: 2,065,434.91 $\times$ 0.55 $\div$ 100
+    \item \textbf{Present Value Of Major Repair Costs}: Major Repair Cost $\times$ Present Worth Factor
+    \item \textbf{Present Value Of Major Repair Carbon Costs}: Major Repair Carbon Cost $\times$ Present Worth Factor
+    \item \textbf{Road User Cost}: Calculated Based On Disruption Duration And Daily Road User Cost
+    \\ \textit{Substitution}: 90.00 Days $\times$ 128,618.89 Daily Cost
+    \item \textbf{Vehicular Emission Cost}: Calculated Based On Disruption Duration And Daily Vehicular Emission Cost
+    \\ \textit{Substitution}: 90.00 Days $\times$ Daily Emission Cost
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Cost Of Initial Carbon Emissions In: 2,065,434.91
+    \item Percentage Of Initial Construction Cost For Repair: 10.00
+    \item Percentage Of Initial Carbon Emission Cost: 0.55
+    \item Interval For Repair And Rehabitation In Years For Repair: 20.00
+    \item Repairs Duration Months: 3.00
+    \item Disruption Days: 90.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Major Repair Cost}: 1,284,397.94
+    \item \textbf{Major Repair Carbon Cost}: 11,359.89
+    \item \textbf{Sum Of Present Worth Factor For Repair}: 2.27
+    \item \textbf{Road User Cost}: 26,323,141.21
+    \item \textbf{Vehicular Emission Cost}: 1,211,636.67
+\end{itemize}
+
+
+\subsection{Replacement Costs For Bearing And Expansion Joint}
+\textbf{Description:} This step computes the Replacement Costs For Bearing And Expansion Joint by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Replacement Cost}: Cost Of Super Structure $\times$ Percentage Of Super Structure Cost$\div$100
+    \\ \textit{Substitution}: 9,356,038.92 $\times$ 12.50 $\div$ 100
+    \item \textbf{Present Value Of Replacement Costs}: Replacement Cost $\times$ Present Worth Factor
+    \item \textbf{Road User Cost}: Calculated Based On Duration Of Replacement And Daily Road User Cost
+    \\ \textit{Substitution}: 2.00 Days $\times$ 128,618.89 Daily Cost
+    \item \textbf{Vehicular Emission Cost}: Calculated Based On Duration Of Replacement And Daily Vehicular Emission Cost
+    \\ \textit{Substitution}: 2.00 Days $\times$ Daily Emission Cost
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Cost Of Super Structure: 9,356,038.92
+    \item Percentage Of Super Structure Cost: 12.50
+    \item Interval For Replacement In Years: 25.00
+    \item Duration Of Replacement In Days: 2.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Replacement Cost}: 1,169,504.86
+    \item \textbf{Sum Of Present Worth Factor For Replacement}: 1.55
+    \item \textbf{Road User Cost}: 399,747.50
+    \item \textbf{Vehicular Emission Cost}: 18,400.11
+\end{itemize}
+
+
+\section{Reconstruction Costs}
+
+\vspace{1em}
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{Reconstruction Component} & \textbf{Cost} \\
+\midrule
+Total Demolition And Disposal Costs & 425,135.72 \\
+Cost Of Reconstruction After Demolition & 4,251,357.19 \\
+Total Scrap Value & 716,315.45 \\
+Time Cost Of Loan & 71,387.37 \\
+Carbon Costs Demolition And Disposal & 68,365.90 \\
+Carbon Cost Of Reconstruction After Demolition & 683,658.96 \\
+Demolition Vehicular Emission Cost & 58,788.00 \\
+Reconstruction Vehicular Emission Cost & 305,697.60 \\
+Ruc Demolition & 1,277,185.54 \\
+Ruc Reconstruction & 6,641,364.80 \\
+\midrule
+\textbf{Stage Total} & \textbf{14,499,256.53} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{1em}
+
+\subsection{Reconstruction Breakdown}
+\textbf{Description:} This step computes the Reconstruction Breakdown by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Present Value Of Construction Costs}: Initial Cost Of Construction $\times$ Sum Of Present Worth Factor
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.33
+    \item \textbf{Present Value Of Carbon Costs}: Cost Of Initial Carbon Emissions In $\times$ Sum Of Present Worth Factor
+    \\ \textit{Substitution}: 2,065,434.91 $\times$ 0.33
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Cost Of Initial Carbon Emissions In: 2,065,434.91
+    \item Sum Of Present Worth Factor: 0.33
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Present Value Of Construction Costs}: 4,251,357.19
+    \item \textbf{Present Value Of Carbon Costs}: 683,658.96
+    \item \textbf{Construction Road User Cost}: 6,641,364.80
+    \item \textbf{Construction Vehicular Emission Cost}: 305,697.60
+\end{itemize}
+
+
+\section{End of Life Costs}
+
+\vspace{1em}
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+\textbf{End of Life Component} & \textbf{Cost} \\
+\midrule
+Total Demolition And Disposal Costs & 142,568.17 \\
+Total Scrap Value & 240,214.55 \\
+Carbon Costs Demolition And Disposal & 22,926.33 \\
+Demolition Vehicular Emission Cost & 19,714.40 \\
+Ruc Demolition & 428,300.89 \\
+\midrule
+\textbf{Stage Total} & \textbf{853,724.34} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{1em}
+
+\subsection{Demolition And Disposal}
+\textbf{Description:} This step computes the Demolition And Disposal by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Demolition Cost}: Initial Cost Of Construction $\times$ Percentage Of Initial Construction Cost$\div$100
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 10.00 $\div$ 100
+    \item \textbf{Demolition Carbon Cost}: Cost Of Initial Carbon Emissions In $\times$ Percentage Of Initial Carbon Emission Cost$\div$100
+    \\ \textit{Substitution}: 2,065,434.91 $\times$ 10.00 $\div$ 100
+    \item \textbf{Cost Of Reconstruction After Demolition}: Initial Cost Of Construction
+    \\ \textit{Substitution}: 12,843,979.44
+    \item \textbf{Present Value Of Demolition Costs}: Demolition Cost $\times$ Demolition Spwi
+    \item \textbf{Present Value Of Demolition Carbon Costs}: Demolition Carbon Cost $\times$ Demolition Spwi
+    \item \textbf{Present Value Of Reconstruction Costs}: Initial Cost Of Construction $\times$ Demolition Spwi
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ demolition_spwi
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Cost Of Initial Carbon Emissions In: 2,065,434.91
+    \item Percentage Of Initial Construction Cost: 10.00
+    \item Percentage Of Initial Carbon Emission Cost: 10.00
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Demolition Cost}: 1,284,397.94
+    \item \textbf{Demolition Carbon Cost}: 206,543.49
+    \item \textbf{Demolition Spwi}: 0.11
+\end{itemize}
+
+
+\section{Final Summary}
+
+\begin{table}[h]
+
+\centering
+
+\begin{tabular}{lr}
+
+\toprule
+
+\textbf{Stage} & \textbf{Total Cost} \\
+
+\midrule
+
+Initial Stage & 36,113,190.09 \\
+
+Use Stage & 35,113,145.53 \\
+
+Reconstruction Stage & 14,499,256.53 \\
+
+End of Life Stage & 853,724.34 \\
+
+\midrule
+
+\textbf{Grand Total LCCA} & \textbf{86,579,316.49} \\
+
+\bottomrule
+
+\end{tabular}
+
+\end{table}
+
+\end{document}
