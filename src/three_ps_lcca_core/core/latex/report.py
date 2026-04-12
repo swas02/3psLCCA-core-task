@@ -188,23 +188,52 @@ def generate_latex_report(input_data, construction_costs, breakdowns, results, o
                     "demolition_and_disposal_breakdown"]))
 
         dynamic_content_lines.append("\\section{Final Summary}")
-        dynamic_content_lines.extend([
-            "\\begin{table}[h]",
-            "\\centering",
-            "\\begin{tabular}{lr}",
-            "\\toprule",
-            "\\textbf{Stage} & \\textbf{Total Cost} \\\\",
-            "\\midrule",
-            f"Initial Stage & {LatexFormatter.format_value(st1_total)} \\\\",
-            f"Use Stage & {LatexFormatter.format_value(st2_total)} \\\\",
-            f"Reconstruction Stage & {LatexFormatter.format_value(st3_total)} \\\\",
-            f"End of Life Stage & {LatexFormatter.format_value(st4_total)} \\\\",
-            "\\midrule",
-            f"\\textbf{{Grand Total LCCA}} & \\textbf{{{LatexFormatter.format_value(grand_total)}}} \\\\",
-            "\\bottomrule",
-            "\\end{tabular}",
-            "\\end{table}"
-        ])
+        dynamic_content_lines.append(
+            "The following tables aggregate the total lifecycle costs computed across all operational stages, categorized into Economic, Environmental, and Social factors to reflect a comprehensive Triple Bottom Line assessment.\\\\")
+
+        stages_map = [
+            ("Initial Stage", "initial_stage"),
+            ("Use Stage", "use_stage"),
+            ("Reconstruction Stage", "reconstruction"),
+            ("End-of-Life Stage", "end_of_life")
+        ]
+
+        for display_name, stage_key in stages_map:
+            stage_data = results.get(stage_key, {})
+            if not stage_data or "Note" in stage_data:
+                continue
+
+            dynamic_content_lines.extend([
+                "\\vspace{1em}",
+                f"\\subsection*{{{display_name}}}",
+                "\\begin{table}[h]",
+                "\\centering",
+                "\\begin{tabular}{lr}",
+                "\\toprule",
+                "\\textbf{Category / Component} & \\textbf{Computed Value} \\\\",
+                "\\midrule"
+            ])
+
+            stage_subtotal = 0
+            for category in ["economic", "environmental", "social"]:
+                if category in stage_data:
+                    dynamic_content_lines.append(f"\\textbf{{{category.title()}}} & \\\\")
+                    for comp_key, comp_val in stage_data[category].items():
+                        if isinstance(comp_val, (int, float)):
+                            dynamic_content_lines.append(
+                                f"\\hspace{{1em}} {LatexFormatter.clean_name(comp_key)} & {LatexFormatter.format_value(comp_val)} \\\\")
+                            stage_subtotal += comp_val
+
+            dynamic_content_lines.extend([
+                "\\midrule",
+                f"\\textbf{{{display_name} Subtotal}} & \\textbf{{{LatexFormatter.format_value(stage_subtotal)}}} \\\\",
+                "\\bottomrule",
+                "\\end{tabular}",
+                "\\end{table}"
+            ])
+
+        dynamic_content_lines.append(
+            f"\\vspace{{2em}}\\noindent\\textbf{{\\Large Grand Total Life Cycle Cost: {LatexFormatter.format_value(grand_total)}}}")
     except Exception as e:
         dynamic_content_lines.append(f"% Error generating dynamic content: {str(e)}")
 
