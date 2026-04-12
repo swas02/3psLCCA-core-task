@@ -4,7 +4,11 @@ from .utils.input_validator import ironclad_validator
 from ..inputs.input_global import InputGlobalMetaData
 
 
-def run_full_lcc_analysis(input_data, construction_costs, debug=False):
+def run_full_lcc_analysis(input_data,construction_costs,debug=False, latex_report=False,latex_output_path=None):
+    if latex_report:
+        debug = True
+    
+    
     """
     Entry point for the OSDAG LCC module (global RUC mode only).
     Validates input, and computes Life Cycle Stage Costs using the
@@ -69,12 +73,15 @@ def run_full_lcc_analysis(input_data, construction_costs, debug=False):
 
     # --- 7. Initialize and Run LCC Calculations ---
     stage_calc = StageCostCalculator(stage_params, construction_costs, debug)
-
-    return {
-        "initial_stage": stage_calc.initial_cost_calculator(),
-        "use_stage": stage_calc.use_stage_cost_calculator(),
-        "reconstruction": stage_calc.reconstruction(),
-        "end_of_life": stage_calc.end_of_life_stage_costs(),
-        "warnings": validation_report["warnings"],
-        "notes": validation_report["info"],
+    result = {
+    "initial_stage": stage_calc.initial_cost_calculator(),
+    "use_stage": stage_calc.use_stage_cost_calculator(),
+    "reconstruction": stage_calc.reconstruction(),
+    "end_of_life": stage_calc.end_of_life_stage_costs(),
+    "warnings": validation_report["warnings"],
+    "notes": validation_report["info"],
     }
+    if latex_report:
+        from .latex.report import generate_latex_report
+        generate_latex_report(result, latex_output_path)
+    return result
