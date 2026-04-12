@@ -50,8 +50,7 @@ Total Scrap Value & 2,164,095.02 \\
 \section{Initial Stage Costs}
 
 \vspace{1em}
-\begin{table}[h]
-\centering
+\begin{center}
 \begin{tabular}{lr}
 \toprule
 \textbf{Initial Stage Component} & \textbf{Cost} \\
@@ -65,7 +64,7 @@ Initial Road User Cost & 20,064,546.22 \\
 \textbf{Stage Total} & \textbf{36,113,190.09} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 \vspace{1em}
 
 \subsection{Initial Construction Summary}
@@ -126,8 +125,7 @@ Initial Road User Cost & 20,064,546.22 \\
 \section{Use Stage Costs}
 
 \vspace{1em}
-\begin{table}[h]
-\centering
+\begin{center}
 \begin{tabular}{lr}
 \toprule
 \textbf{Use Stage Component} & \textbf{Cost} \\
@@ -147,7 +145,7 @@ Road User Costs For Replacement Of Bearing And Expansion Joint & 399,747.50 \\
 \textbf{Stage Total} & \textbf{35,113,145.53} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 \vspace{1em}
 
 \subsection{Routine Inspection Costs}
@@ -295,8 +293,7 @@ Road User Costs For Replacement Of Bearing And Expansion Joint & 399,747.50 \\
 \section{Reconstruction Costs}
 
 \vspace{1em}
-\begin{table}[h]
-\centering
+\begin{center}
 \begin{tabular}{lr}
 \toprule
 \textbf{Reconstruction Component} & \textbf{Cost} \\
@@ -315,7 +312,7 @@ Ruc Reconstruction & 6,641,364.80 \\
 \textbf{Stage Total} & \textbf{14,499,256.53} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 \vspace{1em}
 
 \subsection{Reconstruction Breakdown}
@@ -343,12 +340,37 @@ Ruc Reconstruction & 6,641,364.80 \\
     \item \textbf{Construction Vehicular Emission Cost}: 305,697.60
 \end{itemize}
 
+\textbf{Total Scrap Value:} 716,315.45 \\
+\textit{Formula:} Total Scrap Cost $\times$ Demolition Spwi \\
+\textit{Note:} This value is negative as it represents a salvage value. \\
+
+\subsection{Time Cost Of Loan}
+\textbf{Description:} This step computes the Time Cost Of Loan by applying the required parameters and present worth factors.\\
+\textbf{Equations Used:}
+\begin{itemize}
+    \item \textbf{Time Cost Of Loan}: Initial Cost Of Construction $\times$ Interest Rate $\times$ Time For Construction Years $\times$ Investment Ratio $\times$ Sum Of Present Worth Factor
+    \\ \textit{Substitution}: 12,843,979.44 $\times$ 0.08 $\times$ 0.43 $\times$ 0.50 $\times$ 0.33
+\end{itemize}
+
+\textbf{Input Parameters:}
+\begin{itemize}
+    \item Initial Cost Of Construction: 12,843,979.44
+    \item Interest Rate: 0.08
+    \item Time For Construction Years: 0.43
+    \item Investment Ratio: 0.50
+    \item Sum Of Present Worth Factor: 0.33
+\end{itemize}
+
+\textbf{Computed Results:}
+\begin{itemize}
+    \item \textbf{Time Cost Of Loan}: 71,387.37
+\end{itemize}
+
 
 \section{End of Life Costs}
 
 \vspace{1em}
-\begin{table}[h]
-\centering
+\begin{center}
 \begin{tabular}{lr}
 \toprule
 \textbf{End of Life Component} & \textbf{Cost} \\
@@ -362,7 +384,7 @@ Ruc Demolition & 428,300.89 \\
 \textbf{Stage Total} & \textbf{853,724.34} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 \vspace{1em}
 
 \subsection{Demolition And Disposal}
@@ -396,6 +418,8 @@ Ruc Demolition & 428,300.89 \\
     \item \textbf{Demolition Spwi}: 0.11
 \end{itemize}
 
+\textbf{Total Scrap Value:} 240,214.55 \\
+\textit{Formula:} Total Scrap Cost $\times$ Demolition Spwi \\
 
 \section{Final Summary}
 
@@ -405,9 +429,7 @@ The following tables aggregate the total lifecycle costs computed across all ope
 
 \subsection*{Initial Stage}
 
-\begin{table}[h]
-
-\centering
+\begin{center}
 
 \begin{tabular}{lr}
 
@@ -441,15 +463,13 @@ The following tables aggregate the total lifecycle costs computed across all ope
 
 \end{tabular}
 
-\end{table}
+\end{center}
 
 \vspace{1em}
 
 \subsection*{Use Stage}
 
-\begin{table}[h]
-
-\centering
+\begin{center}
 
 \begin{tabular}{lr}
 
@@ -495,15 +515,13 @@ The following tables aggregate the total lifecycle costs computed across all ope
 
 \end{tabular}
 
-\end{table}
+\end{center}
 
 \vspace{1em}
 
 \subsection*{Reconstruction Stage}
 
-\begin{table}[h]
-
-\centering
+\begin{center}
 
 \begin{tabular}{lr}
 
@@ -547,15 +565,13 @@ The following tables aggregate the total lifecycle costs computed across all ope
 
 \end{tabular}
 
-\end{table}
+\end{center}
 
 \vspace{1em}
 
 \subsection*{End-of-Life Stage}
 
-\begin{table}[h]
-
-\centering
+\begin{center}
 
 \begin{tabular}{lr}
 
@@ -589,7 +605,7 @@ The following tables aggregate the total lifecycle costs computed across all ope
 
 \end{tabular}
 
-\end{table}
+\end{center}
 
 \vspace{2em}\noindent\textbf{\Large Grand Total Life Cycle Cost: 86,579,316.49}
 

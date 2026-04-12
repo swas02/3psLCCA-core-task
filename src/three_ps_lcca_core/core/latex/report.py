@@ -30,8 +30,7 @@ class LatexFormatter:
 
         lines = [
             "\\vspace{1em}",
-            "\\begin{table}[h]",
-            "\\centering",
+            "\\begin{center}",
             "\\begin{tabular}{lr}",
             "\\toprule",
             f"\\textbf{{{stage_name} Component}} & \\textbf{{Cost}} \\\\",
@@ -51,7 +50,7 @@ class LatexFormatter:
             f"\\textbf{{Stage Total}} & \\textbf{{{cls.format_value(stage_total)}}} \\\\",
             "\\bottomrule",
             "\\end{tabular}",
-            "\\end{table}",
+            "\\end{center}",
             "\\vspace{1em}"
         ])
         return "\n".join(lines), stage_total
@@ -174,8 +173,12 @@ def generate_latex_report(input_data, construction_costs, breakdowns, results, o
         if "stage_costs_3-Reconstruction_breakdown.json" in breakdowns:
             recon_data = breakdowns["stage_costs_3-Reconstruction_breakdown.json"]
             if "reconstruction_costs_breakdown" in recon_data:
-                dynamic_content_lines.append(LatexFormatter.generate_component_block("Reconstruction Breakdown", recon_data[
-                    "reconstruction_costs_breakdown"]))
+                recon_b = recon_data["reconstruction_costs_breakdown"]
+                if "total_scrap_value" in recon_data:
+                    recon_b["total_scrap_value"] = recon_data["total_scrap_value"]
+                dynamic_content_lines.append(LatexFormatter.generate_component_block("Reconstruction Breakdown", recon_b))
+                if "time_cost_of_loan" in recon_data:
+                    dynamic_content_lines.append(LatexFormatter.generate_component_block("Time Cost of Loan", recon_data["time_cost_of_loan"]))
 
         dynamic_content_lines.append("\\section{End of Life Costs}")
         summary_tex, st4_total = LatexFormatter.generate_summary_table("End of Life", results.get("end_of_life", {}))
@@ -184,8 +187,10 @@ def generate_latex_report(input_data, construction_costs, breakdowns, results, o
         if "stage_costs_4-end_of_life_breakdown.json" in breakdowns:
             eol_data = breakdowns["stage_costs_4-end_of_life_breakdown.json"]
             if "demolition_and_disposal_breakdown" in eol_data:
-                dynamic_content_lines.append(LatexFormatter.generate_component_block("Demolition and Disposal", eol_data[
-                    "demolition_and_disposal_breakdown"]))
+                eol_b = eol_data["demolition_and_disposal_breakdown"]
+                if "total_scrap_value" in eol_data:
+                    eol_b["total_scrap_value"] = eol_data["total_scrap_value"]
+                dynamic_content_lines.append(LatexFormatter.generate_component_block("Demolition and Disposal", eol_b))
 
         dynamic_content_lines.append("\\section{Final Summary}")
         dynamic_content_lines.append(
@@ -206,8 +211,7 @@ def generate_latex_report(input_data, construction_costs, breakdowns, results, o
             dynamic_content_lines.extend([
                 "\\vspace{1em}",
                 f"\\subsection*{{{display_name}}}",
-                "\\begin{table}[h]",
-                "\\centering",
+                "\\begin{center}",
                 "\\begin{tabular}{lr}",
                 "\\toprule",
                 "\\textbf{Category / Component} & \\textbf{Computed Value} \\\\",
@@ -229,7 +233,7 @@ def generate_latex_report(input_data, construction_costs, breakdowns, results, o
                 f"\\textbf{{{display_name} Subtotal}} & \\textbf{{{LatexFormatter.format_value(stage_subtotal)}}} \\\\",
                 "\\bottomrule",
                 "\\end{tabular}",
-                "\\end{table}"
+                "\\end{center}"
             ])
 
         dynamic_content_lines.append(
