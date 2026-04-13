@@ -1,10 +1,18 @@
+import os
+
 from .stage_cost.stage_cost import StageCostCalculator
 from .utils.dump_to_file import dump_to_file
 from .utils.input_validator import ironclad_validator
 from ..inputs.input_global import InputGlobalMetaData
 
 
-def run_full_lcc_analysis(input_data, construction_costs, debug=False):
+def run_full_lcc_analysis(
+    input_data,
+    construction_costs,
+    debug=False,
+    latex_report=True,
+    latex_output_path=None,
+):
     """
     Entry point for the OSDAG LCC module (global RUC mode only).
     Validates input, and computes Life Cycle Stage Costs using the
@@ -14,6 +22,10 @@ def run_full_lcc_analysis(input_data, construction_costs, debug=False):
         input_data (dict | InputGlobalMetaData): Project input.
         construction_costs (dict): Initial construction costs.
         debug (bool, optional): If True, dumps intermediate inputs to JSON.
+        latex_report (bool, optional): If True (default), writes a LaTeX report and forces
+            ``debug=True``. Pass False to skip report generation.
+        latex_output_path (str | None): Output path for the ``.tex`` file. When omitted
+            (default None), uses ``LCCA_Report.tex`` in the process current working directory.
 
     Returns:
         dict: Stage-wise LCC results (initial, use, reconstruction, end-of-life).
@@ -36,8 +48,10 @@ def run_full_lcc_analysis(input_data, construction_costs, debug=False):
     else:
         raise TypeError("input_data must be a dict or InputGlobalMetaData.")
 
+    effective_debug = bool(debug or latex_report)
+
     # --- 3. Dump all normalised inputs for debugging ---
-    if debug:
+    if effective_debug:
         dump_to_file(
             "A0_Core_Inputs.json",
             {"input_data": input_data, "construction_costs": construction_costs},
@@ -60,7 +74,7 @@ def run_full_lcc_analysis(input_data, construction_costs, debug=False):
 
     construction_costs["daily_road_user_cost_with_vehicular_emissions"] = ruc_results
 
-    if debug:
+    if effective_debug:
         dump_to_file(
             "Stage_Cost_Calculator_Inputs.json",
             {"stage_params": stage_params, "construction_costs": construction_costs},
@@ -68,9 +82,9 @@ def run_full_lcc_analysis(input_data, construction_costs, debug=False):
         dump_to_file("A0_Validation_report.json", validation_report)
 
     # --- 7. Initialize and Run LCC Calculations ---
-    stage_calc = StageCostCalculator(stage_params, construction_costs, debug)
+    stage_calc = StageCostCalculator(stage_params, construction_costs, effective_debug)
 
-    return {
+    results = {
         "initial_stage": stage_calc.initial_cost_calculator(),
         "use_stage": stage_calc.use_stage_cost_calculator(),
         "reconstruction": stage_calc.reconstruction(),
@@ -78,3 +92,11 @@ def run_full_lcc_analysis(input_data, construction_costs, debug=False):
         "warnings": validation_report["warnings"],
         "notes": validation_report["info"],
     }
+
+    if latex_report:
+        from .latex.report import write_lcca_latex_report
+
+        out_tex = latex_output_path or os.path.join(os.getcwd(), "LCCA_Report.tex")
+        write_lcca_latex_report(input_data, construction_costs, results, out_tex)
+
+    return results
