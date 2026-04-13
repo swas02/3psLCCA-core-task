@@ -1,0 +1,942 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\title{Life Cycle Cost Analysis Report}
+
+\author{3psLCCA Engine}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section*{Project parameters}
+
+This section lists global economic assumptions used for discounting, inflation, and currency handling.
+
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Service Life Years & 75 \\
+Analysis Period Years & 150 \\
+Discount Rate Percent & 6.7 \\
+Inflation Rate Percent & 5.15 \\
+Interest Rate Percent & 7.75 \\
+Currency Conversion & 88.73 \\
+\bottomrule
+\end{tabular}
+
+\section{Construction cost inputs}
+
+Baseline construction and scrap inputs supplied to the lifecycle engine (excluding derived road-user blocks injected at runtime).
+
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Construction Cost & 1.2844e+07 \\
+Initial Carbon Emissions Cost & 2.06543e+06 \\
+Superstructure Construction Cost & 9.35604e+06 \\
+Total Scrap Value & 2.1641e+06 \\
+\bottomrule
+\end{tabular}
+
+\section{Initial construction}
+
+\subsection*{Summary}
+
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Line item} & \textbf{Value} \\
+\midrule
+Economicinitial Construction Cost & 1.2844e+07 \\
+Economictime Cost Of Loan & 215,672 \\
+Environmentalinitial Material Carbon Emission Cost & 2.06543e+06 \\
+Environmentalinitial Vehicular Emission Cost & 923,558 \\
+Socialinitial Road User Cost & 2.00645e+07 \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Step-by-step derivations}
+
+\subsubsection{Initial stage calculations}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Initial Construction Cost:} \,initial\_construction\_cost
+\item \textbf{Initial Material Carbon Emission Cost:} \,initial\_carbon\_cost
+\item \textbf{Initial Road User Cost:} \,calculated based on construction duration and daily road user cost
+\item \textbf{Initial Vehicular Emission Cost:} \,calculated based on construction duration and daily vehicular emission cost
+\item \textbf{Time Cost Of Loan:} \,calculated based on initial construction cost, loan interest rate, and construction period
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Construction Cost & 1.2844e+07 \\
+Initial Carbon Cost & 2.06543e+06 \\
+Construction Period In Years & 0.433333 \\
+Days Per Month & 30 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Road User Cost & 2.00645e+07 \\
+Initial Vehicular Emission Cost & 923,558 \\
+Time Cost Of Loan & 215,672 \\
+\bottomrule
+\end{tabular}
+\subsubsection{Road User Cost Breakdown}
+\paragraph{Daily Ruc}
+128,619
+
+\paragraph{Duration Days}
+156
+
+\paragraph{Spwf Applied}
+1
+
+\subsubsection{Total Time Cost Of Loan}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Time Cost Of Loan:} \,initial\_cost\_of\_construction x interest\_rate x time\_for\_construction\_years x investment\_ratio x sum\_of\_present\_worth\_factor
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Interest Rate & 0.0775 \\
+Time For Construction Years & 0.433333 \\
+Investment Ratio & 0.5 \\
+Sum Of Present Worth Factor & 1 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Time Cost Of Loan & 215,672 \\
+\bottomrule
+\end{tabular}
+
+\section{Use (maintenance and operations)}
+
+\subsection*{Summary}
+
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Line item} & \textbf{Value} \\
+\midrule
+Economicroutine Inspection Costs & 762,521 \\
+Economicperiodic Maintenance & 789,282 \\
+Economicmajor Inspection Costs & 717,529 \\
+Economicmajor Repair Cost & 2.92072e+06 \\
+Economicreplacement Costs For Bearing And Expansion Joint & 1.81741e+06 \\
+Environmentalperiodic Carbon Costs & 126,924 \\
+Environmentalmajor Repair Material Carbon Emission Costs & 25,832.4 \\
+Environmentalmajor Repair Vehicular Emission Costs & 1.21164e+06 \\
+Environmentalvehicular Emission Costs For Replacement Of Bearing And Expansio... & 18,400.1 \\
+Socialmajor Repair Road User Costs & 2.63231e+07 \\
+Socialroad User Costs For Replacement Of Bearing And Expansion Joint & 399,748 \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Step-by-step derivations}
+
+\subsection{Routine Inspection Costs}
+\paragraph{Purpose.} Routine inspection spreads a small annual percentage of the initial construction cost across the analysis horizon, discounted using the sum of present-worth factors for the inspection interval.
+\subsubsection{Calculation breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Routine Inspection Cost Per Year:} \,initial\_cost\_of\_construction x percentage\_of\_initial\_construction\_cost\_per\_year / 100
+\item \textbf{Present Value Of Routine Inspection Costs:} \,routine\_inspection\_cost\_per\_year x present\_worth\_factor
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Percentage Of Initial Construction Cost Per Year & 0.1 \\
+Interval In Years & 1 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Routine Inspection Cost Per Year & 12,844 \\
+Sum Of Present Worth Factor & 59.368 \\
+\bottomrule
+\end{tabular}
+\paragraph{Sum Of Present Worth Factor Breakdown}
+The present-worth factor total is 59.368, summed over discrete event years.
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year $t$ & Factor $r^t$ \\
+\midrule
+1.43 & 0.979 \\
+2.43 & 0.965 \\
+3.43 & 0.951 \\
+4.43 & 0.937 \\
+5.43 & 0.924 \\
+6.43 & 0.91 \\
+7.43 & 0.897 \\
+8.43 & 0.884 \\
+9.43 & 0.871 \\
+10.43 & 0.858 \\
+11.43 & 0.846 \\
+12.43 & 0.834 \\
+13.43 & 0.822 \\
+14.43 & 0.81 \\
+15.43 & 0.798 \\
+16.43 & 0.786 \\
+17.43 & 0.775 \\
+18.43 & 0.764 \\
+19.43 & 0.753 \\
+20.43 & 0.742 \\
+21.43 & 0.731 \\
+22.43 & 0.72 \\
+23.43 & 0.71 \\
+24.43 & 0.699 \\
+25.43 & 0.689 \\
+26.43 & 0.679 \\
+27.43 & 0.669 \\
+28.43 & 0.66 \\
+29.43 & 0.65 \\
+30.43 & 0.641 \\
+31.43 & 0.631 \\
+32.43 & 0.622 \\
+33.43 & 0.613 \\
+34.43 & 0.604 \\
+35.43 & 0.595 \\
+36.43 & 0.587 \\
+37.43 & 0.578 \\
+38.43 & 0.57 \\
+39.43 & 0.562 \\
+40.43 & 0.553 \\
+41.43 & 0.545 \\
+42.43 & 0.537 \\
+43.43 & 0.53 \\
+44.43 & 0.522 \\
+45.43 & 0.514 \\
+46.43 & 0.507 \\
+47.43 & 0.5 \\
+48.43 & 0.492 \\
+49.43 & 0.485 \\
+50.43 & 0.478 \\
+51.43 & 0.471 \\
+52.43 & 0.464 \\
+53.43 & 0.458 \\
+54.43 & 0.451 \\
+55.43 & 0.444 \\
+56.43 & 0.438 \\
+57.43 & 0.432 \\
+58.43 & 0.425 \\
+59.43 & 0.419 \\
+60.43 & 0.413 \\
+61.43 & 0.407 \\
+62.43 & 0.401 \\
+63.43 & 0.395 \\
+64.43 & 0.39 \\
+65.43 & 0.384 \\
+66.43 & 0.378 \\
+67.43 & 0.373 \\
+68.43 & 0.367 \\
+69.43 & 0.362 \\
+70.43 & 0.357 \\
+71.43 & 0.352 \\
+72.43 & 0.346 \\
+73.43 & 0.341 \\
+74.43 & 0.337 \\
+76.87 & 0.325 \\
+77.87 & 0.32 \\
+78.87 & 0.315 \\
+79.87 & 0.311 \\
+80.87 & 0.306 \\
+81.87 & 0.302 \\
+82.87 & 0.297 \\
+83.87 & 0.293 \\
+84.87 & 0.289 \\
+85.87 & 0.285 \\
+86.87 & 0.28 \\
+87.87 & 0.276 \\
+88.87 & 0.272 \\
+89.87 & 0.268 \\
+90.87 & 0.265 \\
+91.87 & 0.261 \\
+92.87 & 0.257 \\
+93.87 & 0.253 \\
+94.87 & 0.25 \\
+95.87 & 0.246 \\
+96.87 & 0.242 \\
+97.87 & 0.239 \\
+98.87 & 0.235 \\
+99.87 & 0.232 \\
+100.87 & 0.229 \\
+101.87 & 0.225 \\
+102.87 & 0.222 \\
+103.87 & 0.219 \\
+104.87 & 0.216 \\
+105.87 & 0.212 \\
+106.87 & 0.209 \\
+107.87 & 0.206 \\
+108.87 & 0.203 \\
+109.87 & 0.2 \\
+110.87 & 0.197 \\
+111.87 & 0.195 \\
+112.87 & 0.192 \\
+113.87 & 0.189 \\
+114.87 & 0.186 \\
+115.87 & 0.183 \\
+116.87 & 0.181 \\
+117.87 & 0.178 \\
+118.87 & 0.176 \\
+119.87 & 0.173 \\
+120.87 & 0.171 \\
+121.87 & 0.168 \\
+122.87 & 0.166 \\
+123.87 & 0.163 \\
+124.87 & 0.161 \\
+125.87 & 0.159 \\
+126.87 & 0.156 \\
+127.87 & 0.154 \\
+128.87 & 0.152 \\
+129.87 & 0.15 \\
+130.87 & 0.147 \\
+131.87 & 0.145 \\
+132.87 & 0.143 \\
+133.87 & 0.141 \\
+134.87 & 0.139 \\
+135.87 & 0.137 \\
+136.87 & 0.135 \\
+137.87 & 0.133 \\
+138.87 & 0.131 \\
+139.87 & 0.129 \\
+140.87 & 0.127 \\
+141.87 & 0.125 \\
+142.87 & 0.124 \\
+143.87 & 0.122 \\
+144.87 & 0.12 \\
+145.87 & 0.118 \\
+146.87 & 0.117 \\
+147.87 & 0.115 \\
+148.87 & 0.113 \\
+149.87 & 0.112 \\
+\bottomrule
+\end{tabular}
+\paragraph{Reported total for this line item.} 762,521
+\subsection{Routine Maintenance And Carbon Costs}
+\paragraph{Purpose.} Periodic maintenance captures recurring upkeep as a fraction of initial construction and initial embodied carbon costs, annualised and present-worth adjusted on the maintenance interval.
+\subsubsection{Calculation breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Routine Maintenance Cost Per Year:} \,initial\_cost\_of\_construction x percentage\_of\_initial\_construction\_cost\_per\_year / 100
+\item \textbf{Routine Carbon Cost Per Year:} \,cost\_of\_initial\_carbon\_emissions\_in x percentage\_of\_initial\_cabron\_emission\_cost / 100
+\item \textbf{Present Value Of Routine Maintenance Costs:} \,routine\_maintenance\_cost\_per\_year x present\_worth\_factor
+\item \textbf{Present Value Of Routine Carbon Costs:} \,routine\_carbon\_cost\_per\_year x present\_worth\_factor
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Cost Of Initial Carbon Emissions In & 2.06543e+06 \\
+Percentage Of Initial Construction Cost Per Year & 0.55 \\
+Percentage Of Initial Cabron Emission Cost & 0.55 \\
+Interval In Years & 5 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Routine Maintenance Cost Per Year & 70,641.9 \\
+Routine Carbon Cost Per Year & 11,359.9 \\
+Sum Of Present Worth Factor & 11.173 \\
+\bottomrule
+\end{tabular}
+\paragraph{Sum Of Present Worth Factor Breakdown}
+The present-worth factor total is 11.173, summed over discrete event years.
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year $t$ & Factor $r^t$ \\
+\midrule
+5.43 & 0.924 \\
+10.43 & 0.858 \\
+15.43 & 0.798 \\
+20.43 & 0.742 \\
+25.43 & 0.689 \\
+30.43 & 0.641 \\
+35.43 & 0.595 \\
+40.43 & 0.553 \\
+45.43 & 0.514 \\
+50.43 & 0.478 \\
+55.43 & 0.444 \\
+60.43 & 0.413 \\
+65.43 & 0.384 \\
+70.43 & 0.357 \\
+80.87 & 0.306 \\
+85.87 & 0.285 \\
+90.87 & 0.265 \\
+95.87 & 0.246 \\
+100.87 & 0.229 \\
+105.87 & 0.212 \\
+110.87 & 0.197 \\
+115.87 & 0.183 \\
+120.87 & 0.171 \\
+125.87 & 0.159 \\
+130.87 & 0.147 \\
+135.87 & 0.137 \\
+140.87 & 0.127 \\
+145.87 & 0.118 \\
+\bottomrule
+\end{tabular}
+\paragraph{Maintenance and carbon totals.} Maintenance: 789,282; carbon: 126,924.
+\subsection{Major Inspection Costs}
+\paragraph{Purpose.} Major inspection represents less frequent, larger inspection interventions as a lump fraction of initial construction cost at the specified interval.
+\subsubsection{Calculation breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Major Inspection Cost:} \,initial\_cost\_of\_construction x percentage\_of\_initial\_construction\_cost / 100
+\item \textbf{Present Value Of Major Inspection Costs:} \,major\_inspection\_cost x present\_worth\_factor
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Percentage Of Initial Construction Cost For Inspection & 0.5 \\
+Interval For Repair And Rehabitation In Years For Inspection & 5 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Major Inspection Cost & 64,219.9 \\
+Sum Of Present Worth Factor For Inspection & 11.173 \\
+\bottomrule
+\end{tabular}
+\paragraph{Major Inspection Present Worth Factor Breakdown}
+The present-worth factor total is 11.173, summed over discrete event years.
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year $t$ & Factor $r^t$ \\
+\midrule
+5.43 & 0.924 \\
+10.43 & 0.858 \\
+15.43 & 0.798 \\
+20.43 & 0.742 \\
+25.43 & 0.689 \\
+30.43 & 0.641 \\
+35.43 & 0.595 \\
+40.43 & 0.553 \\
+45.43 & 0.514 \\
+50.43 & 0.478 \\
+55.43 & 0.444 \\
+60.43 & 0.413 \\
+65.43 & 0.384 \\
+70.43 & 0.357 \\
+80.87 & 0.306 \\
+85.87 & 0.285 \\
+90.87 & 0.265 \\
+95.87 & 0.246 \\
+100.87 & 0.229 \\
+105.87 & 0.212 \\
+110.87 & 0.197 \\
+115.87 & 0.183 \\
+120.87 & 0.171 \\
+125.87 & 0.159 \\
+130.87 & 0.147 \\
+135.87 & 0.137 \\
+140.87 & 0.127 \\
+145.87 & 0.118 \\
+\bottomrule
+\end{tabular}
+\paragraph{Total Major Inspection Costs.} 717,529
+\subsection{Major Repair Carbon And Road User Costs}
+\paragraph{Purpose.} Major repair aggregates material repair, carbon, road user disruption, and vehicular emission social costs over the repair interval and closure duration.
+\subsubsection{Calculation breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Major Repair Cost:} \,initial\_cost\_of\_construction x percentage\_of\_initial\_construction\_cost / 100
+\item \textbf{Major Repair Carbon Cost:} \,cost\_of\_initial\_carbon\_emissions\_in x percentage\_of\_initial\_carbon\_emission\_cost / 100
+\item \textbf{Present Value Of Major Repair Costs:} \,major\_repair\_cost x present\_worth\_factor
+\item \textbf{Present Value Of Major Repair Carbon Costs:} \,major\_repair\_carbon\_cost x present\_worth\_factor
+\item \textbf{Road User Cost:} \,calculated based on disruption duration and daily road user cost
+\item \textbf{Vehicular Emission Cost:} \,calculated based on disruption duration and daily vehicular emission cost
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Cost Of Initial Carbon Emissions In & 2.06543e+06 \\
+Percentage Of Initial Construction Cost For Repair & 10 \\
+Percentage Of Initial Carbon Emission Cost & 0.55 \\
+Interval For Repair And Rehabitation In Years For Repair & 20 \\
+Repairs Duration Months & 3 \\
+Disruption Days & 90 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Major Repair Cost & 1.2844e+06 \\
+Major Repair Carbon Cost & 11,359.9 \\
+Sum Of Present Worth Factor For Repair & 2.274 \\
+Road User Cost & 2.63231e+07 \\
+Vehicular Emission Cost & 1.21164e+06 \\
+\bottomrule
+\end{tabular}
+\paragraph{Major Repair Present Worth Factor Breakdown}
+The present-worth factor total is 2.274, summed over discrete event years.
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year $t$ & Factor $r^t$ \\
+\midrule
+20.43 & 0.742 \\
+40.43 & 0.553 \\
+60.43 & 0.413 \\
+95.87 & 0.246 \\
+115.87 & 0.183 \\
+135.87 & 0.137 \\
+\bottomrule
+\end{tabular}
+\subsubsection{Road User Cost Breakdown}
+\paragraph{Daily Ruc}
+128,619
+
+\paragraph{Duration Days}
+90
+
+\paragraph{Spwf Applied}
+2.274
+
+\paragraph{Sum Of Present Worth Factor Breakdown}
+The present-worth factor total is 2.274, summed over discrete event years.
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year $t$ & Factor $r^t$ \\
+\midrule
+20.43 & 0.742 \\
+40.43 & 0.553 \\
+60.43 & 0.413 \\
+95.87 & 0.246 \\
+115.87 & 0.183 \\
+135.87 & 0.137 \\
+\bottomrule
+\end{tabular}
+\paragraph{Total Major Repair Costs.} 2.92072e+06
+\paragraph{Total Major Repair Carbon Costs.} 25,832.4
+\paragraph{Total Major Repair Road User Costs.} 2.63231e+07
+\paragraph{Total Major Repair Vehicular Emission Costs.} 1.21164e+06
+\subsection{Replacement Costs For Bearing And Expansion Joint}
+\paragraph{Purpose.} Replacement of bearings and expansion joints uses a fraction of the superstructure cost, plus disruption-related road user and emission costs.
+\subsubsection{Calculation breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Replacement Cost:} \,cost\_of\_super\_structure x percentage\_of\_super\_structure\_cost / 100
+\item \textbf{Present Value Of Replacement Costs:} \,replacement\_cost x present\_worth\_factor
+\item \textbf{Road User Cost:} \,calculated based on duration of replacement and daily road user cost
+\item \textbf{Vehicular Emission Cost:} \,calculated based on duration of replacement and daily vehicular emission cost
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Cost Of Super Structure & 9.35604e+06 \\
+Percentage Of Super Structure Cost & 12.5 \\
+Interval For Replacement In Years & 25 \\
+Duration Of Replacement In Days & 2 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Replacement Cost & 1.1695e+06 \\
+Sum Of Present Worth Factor For Replacement & 1.554 \\
+Road User Cost & 399,748 \\
+Vehicular Emission Cost & 18,400.1 \\
+\bottomrule
+\end{tabular}
+\paragraph{Present Worth Factor Breakdown}
+The present-worth factor total is 1.554, summed over discrete event years.
+\begin{tabular}{@{}rr@{}}
+\toprule
+Year $t$ & Factor $r^t$ \\
+\midrule
+25.43 & 0.689 \\
+50.43 & 0.478 \\
+100.87 & 0.229 \\
+125.87 & 0.159 \\
+\bottomrule
+\end{tabular}
+\subsubsection{Road User Cost Breakdown}
+\paragraph{Daily Ruc}
+128,619
+
+\paragraph{Duration Days}
+2
+
+\paragraph{Spwf Applied}
+1.554
+
+\paragraph{Total Replacement Costs.} 1.81741e+06
+\paragraph{Total Replacement Road User Costs.} 399,748
+\paragraph{Total Replacement Vehicular Emission Costs.} 18,400.1
+
+\section{Reconstruction}
+
+\subsection*{Summary}
+
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Line item} & \textbf{Value} \\
+\midrule
+Economictotal Demolition And Disposal Costs & 425,136 \\
+Economiccost Of Reconstruction After Demolition & 4.25136e+06 \\
+Economictotal Scrap Value & 716,315 \\
+Economictime Cost Of Loan & 71,387.4 \\
+Environmentalcarbon Costs Demolition And Disposal & 68,365.9 \\
+Environmentalcarbon Cost Of Reconstruction After Demolition & 683,659 \\
+Environmentaldemolition Vehicular Emission Cost & 58,788 \\
+Environmentalreconstruction Vehicular Emission Cost & 305,698 \\
+Socialruc Demolition & 1.27719e+06 \\
+Socialruc Reconstruction & 6.64136e+06 \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Step-by-step derivations}
+
+\subsection{Present Worth Factor For Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\subsubsection{Present Worth Factor For Demolition}
+\paragraph{75.52}
+0.331
+
+\subsection{Demolition And Disposal Breakdown}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\subsubsection{Demolition And Disposal Breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Demolition Cost:} \,initial\_cost\_of\_construction x percentage\_of\_initial\_construction\_cost / 100
+\item \textbf{Demolition Carbon Cost:} \,cost\_of\_initial\_carbon\_emissions\_in x percentage\_of\_initial\_carbon\_emission\_cost / 100
+\item \textbf{Cost Of Reconstruction After Demolition:} \,initial\_cost\_of\_construction
+\item \textbf{Present Value Of Demolition Costs:} \,demolition\_cost x demolition\_spwi
+\item \textbf{Present Value Of Demolition Carbon Costs:} \,demolition\_carbon\_cost x demolition\_spwi
+\item \textbf{Present Value Of Reconstruction Costs:} \,initial\_cost\_of\_construction x demolition\_spwi
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Cost Of Initial Carbon Emissions In & 2.06543e+06 \\
+Percentage Of Initial Construction Cost & 10 \\
+Percentage Of Initial Carbon Emission Cost & 10 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Demolition Cost & 1.2844e+06 \\
+Demolition Carbon Cost & 206,543 \\
+Demolition Spwi & 0.331 \\
+\bottomrule
+\end{tabular}
+\subsection{Road User And Vehicular Emission Costs Breakdown}
+\paragraph{Purpose.} This component contributes to the lifecycle cost total using the documented inputs, factors, and formulae from the 3psLCCA engine (see formulae block below).
+\subsubsection{Road User And Vehicular Emission Costs Breakdown}
+\subsubsection{Demolition Road User Cost Breakdown}
+\paragraph{Daily Ruc}
+128,619
+
+\paragraph{Duration Days}
+30
+
+\paragraph{Spwf Applied}
+0.331
+
+\paragraph{Demolition Road User Cost}
+1.27719e+06
+
+\subsubsection{Demolition Vehicular Emission Cost Breakdown}
+\paragraph{Daily Ruc}
+128,619
+
+\paragraph{Duration Days}
+30
+
+\paragraph{Spwf Applied}
+0.331
+
+\paragraph{Demolition Vehicular Emission Cost}
+58,788
+
+\subsection{Reconstruction Costs Breakdown}
+\paragraph{Purpose.} Reconstruction occurs when the analysis period exceeds one service-life cycle; costs mirror initial construction but are brought to present worth at each reconstruction event, including demolition, rebuilding, scrap, and financing.
+\subsubsection{Reconstruction Costs Breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Present Value Of Construction Costs:} \,initial\_cost\_of\_construction x sum\_of\_present\_worth\_factor
+\item \textbf{Present Value Of Carbon Costs:} \,cost\_of\_initial\_carbon\_emissions\_in x sum\_of\_present\_worth\_factor
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Cost Of Initial Carbon Emissions In & 2.06543e+06 \\
+Sum Of Present Worth Factor & 0.331 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Present Value Of Construction Costs & 4.25136e+06 \\
+Present Value Of Carbon Costs & 683,659 \\
+Construction Road User Cost & 6.64136e+06 \\
+Construction Vehicular Emission Cost & 305,698 \\
+Construction Road User Cost Breakdown & \{'daily\_ruc': 128618.89, 'duration\_days': 156, 'spwf\_applied': 0.331\} \\
+Construction Vehicular Emission Cost Breakdown & \{'daily\_ruc': 128618.89, 'duration\_days': 156, 'spwf\_applied': 0.331\} \\
+\bottomrule
+\end{tabular}
+\subsection{Total Demolition And Disposal Costs}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Total Demolition And Disposal Costs}
+425,136
+
+\subsection{Total Demolition And Disposal Carbon Costs}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Total Demolition And Disposal Carbon Costs}
+68,365.9
+
+\subsection{Cost Of Reconstruction After Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Cost Of Reconstruction After Demolition}
+4.25136e+06
+
+\subsection{Carbon Cost Of Reconstruction After Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Carbon Cost Of Reconstruction After Demolition}
+683,659
+
+\subsection{Ruc Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Ruc Demolition}
+1.27719e+06
+
+\subsection{Ruc Reconstruction}
+\paragraph{Purpose.} Reconstruction occurs when the analysis period exceeds one service-life cycle; costs mirror initial construction but are brought to present worth at each reconstruction event, including demolition, rebuilding, scrap, and financing.
+\paragraph{Ruc Reconstruction}
+6.64136e+06
+
+\subsection{Demolition Vehicular Emission Cost}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Demolition Vehicular Emission Cost}
+58,788
+
+\subsection{Reconstruction Vehicular Emission Cost}
+\paragraph{Purpose.} Reconstruction occurs when the analysis period exceeds one service-life cycle; costs mirror initial construction but are brought to present worth at each reconstruction event, including demolition, rebuilding, scrap, and financing.
+\paragraph{Reconstruction Vehicular Emission Cost}
+305,698
+
+\subsection{Time Cost Of Loan}
+\paragraph{Purpose.} This component contributes to the lifecycle cost total using the documented inputs, factors, and formulae from the 3psLCCA engine (see formulae block below).
+\subsubsection{Time Cost Of Loan}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Time Cost Of Loan:} \,initial\_cost\_of\_construction x interest\_rate x time\_for\_construction\_years x investment\_ratio x sum\_of\_present\_worth\_factor
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Interest Rate & 0.0775 \\
+Time For Construction Years & 0.433333 \\
+Investment Ratio & 0.5 \\
+Sum Of Present Worth Factor & 0.331 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Time Cost Of Loan & 71,387.4 \\
+\bottomrule
+\end{tabular}
+\subsection{Total Scrap Value}
+\paragraph{Purpose.} This component contributes to the lifecycle cost total using the documented inputs, factors, and formulae from the 3psLCCA engine (see formulae block below).
+\subsubsection{Total Scrap Value}
+\paragraph{Formula}
+total\_scrap\_cost x demolition\_spwi
+
+\paragraph{Value}
+716,315
+
+\paragraph{Note}
+This value is negative as it represents a salvage value.
+
+
+\section{End-of-life (demolition and disposal)}
+
+\subsection*{Summary}
+
+\begin{tabular}{@{}l r@{}}
+\toprule
+\textbf{Line item} & \textbf{Value} \\
+\midrule
+Economictotal Demolition And Disposal Costs & 142,568 \\
+Economictotal Scrap Value & 240,215 \\
+Environmentalcarbon Costs Demolition And Disposal & 22,926.3 \\
+Environmentaldemolition Vehicular Emission Cost & 19,714.4 \\
+Socialruc Demolition & 428,301 \\
+\bottomrule
+\end{tabular}
+
+\subsection*{Step-by-step derivations}
+
+\subsection{Present Worth Factor For Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\subsubsection{Present Worth Factor For Demolition}
+\paragraph{150}
+0.111
+
+\subsection{Demolition And Disposal Breakdown}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\subsubsection{Demolition And Disposal Breakdown}
+\paragraph{Formulae.}
+\begin{itemize}\setlength{\itemsep}{0.25em}
+\item \textbf{Demolition Cost:} \,initial\_cost\_of\_construction x percentage\_of\_initial\_construction\_cost / 100
+\item \textbf{Demolition Carbon Cost:} \,cost\_of\_initial\_carbon\_emissions\_in x percentage\_of\_initial\_carbon\_emission\_cost / 100
+\item \textbf{Cost Of Reconstruction After Demolition:} \,initial\_cost\_of\_construction
+\item \textbf{Present Value Of Demolition Costs:} \,demolition\_cost x demolition\_spwi
+\item \textbf{Present Value Of Demolition Carbon Costs:} \,demolition\_carbon\_cost x demolition\_spwi
+\item \textbf{Present Value Of Reconstruction Costs:} \,initial\_cost\_of\_construction x demolition\_spwi
+\end{itemize}
+\paragraph{Input values.}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Initial Cost Of Construction & 1.2844e+07 \\
+Cost Of Initial Carbon Emissions In & 2.06543e+06 \\
+Percentage Of Initial Construction Cost & 10 \\
+Percentage Of Initial Carbon Emission Cost & 10 \\
+\bottomrule
+\end{tabular}
+\paragraph{Computed values (substitution results).}
+\begin{tabular}{@{}lp{0.55\textwidth}@{}}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Demolition Cost & 1.2844e+06 \\
+Demolition Carbon Cost & 206,543 \\
+Demolition Spwi & 0.111 \\
+\bottomrule
+\end{tabular}
+\subsection{Total Demolition And Disposal Costs}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Total Demolition And Disposal Costs}
+142,568
+
+\subsection{Total Demolition And Disposal Carbon Costs}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Total Demolition And Disposal Carbon Costs}
+22,926.3
+
+\subsection{Cost Of Reconstruction After Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Cost Of Reconstruction After Demolition}
+1.42568e+06
+
+\subsection{Ruc Demolition}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Ruc Demolition}
+428,301
+
+\subsection{Demolition Vehicular Emission Cost}
+\paragraph{Purpose.} End-of-life demolition applies disposal percentages to initial construction and carbon baselines, scaled by the demolition present-worth index at the end of the analysis period.
+\paragraph{Demolition Vehicular Emission Cost}
+19,714.4
+
+\subsection{Total Scrap Value}
+\paragraph{Purpose.} This component contributes to the lifecycle cost total using the documented inputs, factors, and formulae from the 3psLCCA engine (see formulae block below).
+\subsubsection{Total Scrap Value}
+\paragraph{Formula}
+total\_scrap\_cost x demolition\_spwi
+
+\paragraph{Value}
+240,215
+
+
+\section{Lifecycle summary}
+
+Totals below sum all numeric leaves in each stage payload (economic, environmental, and social), excluding attached breakdown trees.
+
+\begin{tabular}{@{}l r@{}}
+
+\toprule
+
+\textbf{Stage} & \textbf{Subtotal} \\
+
+\midrule
+
+Initial construction & 3.61132e+07 \\
+
+Use (maintenance and operations) & 3.51131e+07 \\
+
+Reconstruction & 1.44993e+07 \\
+
+End-of-life (demolition and disposal) & 853,724 \\
+
+\midrule
+
+\textbf{Grand total} & 8.65793e+07 \\
+
+\bottomrule
+
+\end{tabular}
+
+\end{document}
