@@ -30,14 +30,14 @@ def execute_analysis(input_data):
 
     try:
         results = run_full_lcc_analysis(
-            input_data, life_cycle_construction_cost_breakdown, debug=True
+            input_data, life_cycle_construction_cost_breakdown, debug=True, latex_report=True, latex_output_path="LCCA_Report.tex"
         )
 
-        print("✔ LCC Analysis Completed Successfully.")
+        print("LCC Analysis Completed Successfully.")
         return results
 
     except Exception as e:
-        print("✖ Error during LCC analysis:")
+        print("Error during LCC analysis:")
         print(e)
         return None
 
